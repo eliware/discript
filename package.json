@@ -87,6 +87,7 @@
       "endOfLine": "lf"
     },
     "eliware": {
+      "id": "E-3030",
       "apply": ["general", "application", "cli", "mcp-server"]
     }
 }
