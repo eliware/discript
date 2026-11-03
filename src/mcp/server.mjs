@@ -1,5 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { once } from 'node:events';
+import http from 'node:http';
+import https from 'node:https';
 import { mcpServer } from '@eliware/mcp-server';
 import { createConcurrencyLimiter } from './limits.mjs';
 
@@ -8,6 +11,7 @@ const closePromises = new WeakMap();
 
 export function createMcpServerOptions(config = {}, { stdio = false, port, transport, token, context = {}, ...options } = {}) {
   const mcp = config.mcp ?? {};
+  const host = mcp.host ?? '127.0.0.1';
   const selectedTransport = transport ?? mcp.transport ?? 'http';
   const selectedPort = port ?? mcp.port ?? 8765;
   const configuredHttpPort = mcp.httpPort ?? (selectedTransport === 'https' ? null : selectedPort);
@@ -42,6 +46,8 @@ export function createMcpServerOptions(config = {}, { stdio = false, port, trans
     ...(stdio ? { httpPort: null, httpsPort: undefined } : {
       httpPort: configuredHttpPort,
       httpsPort: configuredHttpsPort ?? undefined,
+      createHttpServer: app => bindServer(http.createServer(app), host),
+      createHttpsServer: (tls, app) => bindServer(https.createServer(tls, app), host),
     }),
     endpointPath: mcp.endpoint ?? '/mcp',
     auth,
@@ -58,11 +64,22 @@ export function createMcpServerOptions(config = {}, { stdio = false, port, trans
   };
 }
 
+function bindServer(server, host) {
+  const listen = server.listen.bind(server);
+  server.listen = (port, callback) => listen(port, host, callback);
+  return server;
+}
+
 export async function startMcpServer({ config = {}, stdio = false, httpPort, transport, token, context = {}, ...options } = {}) {
-  return mcpServer({
+  const server = await mcpServer({
     ...createMcpServerOptions(config, { ...options, stdio, port: httpPort, transport, token, context }),
     toolsDir,
   });
+  const instances = [server.httpInstance, server.httpsInstance].filter(Boolean);
+  await Promise.all(instances.map(instance => (
+    instance.listening ? Promise.resolve() : once(instance, 'listening')
+  )));
+  return server;
 }
 
 export async function closeMcpServer(server) {
