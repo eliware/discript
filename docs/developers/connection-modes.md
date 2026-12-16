@@ -2,23 +2,23 @@
 
 Discript has two Discord transport modes:
 
-It also has two deployment layouts. `socket` is local-only. `mcp` starts the local broker plus the configured MCP listener. `hybrid` makes that same configuration explicit: local CLI invocations select the socket broker, while remote agents select MCP with stdio or HTTP/HTTPS. Both interfaces share one Discord runtime and so do not create a second Gateway Identify session.
+It also has three deployment layouts. `socket` is local-only. `mcp` starts the local broker plus the configured MCP listener. `hybrid` makes that same configuration explicit: local CLI invocations select the socket broker, while remote agents select MCP with stdio or HTTP/HTTPS. Both interfaces share one Discord runtime and so do not create a second Gateway Identify session.
 
 ## `REST` mode
 
-One-shot commands must use Discord’s HTTP `REST` API when the operation does not require a live event stream. `REST` mode prevents opening a Gateway session, so repeated commands do not consume Gateway identify capacity or keep WebSocket clients running.
+Use Discord’s HTTP API for supported one-shot operations. HTTP requests do not open a Gateway session.
 
 Use `--rest` for supported resource operations:
 
 ```bash
 discript --rest guilds list --json
 discript --rest channels list --guild "$TEST_GUILD" --json
-discript --rest messages send --channel "$CHANNEL_ID" --content "hello"
+discript --rest messages send --channel "$CHANNEL_ID" --content "hello" --yes
 discript --rest channels delete --channel "$CHANNEL_ID" --yes
 discript --broker guilds list --json
 ```
 
-`REST` mutations use the same safety rules as Gateway-backed mutations. `--dry-run` returns the planned HTTP method, route, and body without sending a request. Destructive routes require `--yes` or `-y`.
+For supported HTTP mutations, `--dry-run` returns the planned method, route, and body without sending a request. Destructive routes require `--yes` or `-y`.
 
 ## Gateway mode
 
@@ -41,7 +41,7 @@ The Gateway limits helper exposes Discord’s current `remaining`, `reset_after`
 
 The implementation must select the lightest transport that satisfies the operation. A command must not open Gateway solely because it runs a usual `REST` mutation.
 
-Use discript daemon start to start the broker. Pass --broker to Gateway commands or scripts to share the connection. Set DISCRIPT_SOCKET_PATH to specify a protected socket. Local clients can then connect without the Discord token. Give each bot a distinct socket and MCP port profile. Linux deployments can use the `deploy/systemd/discript@.service` unit.
+Use discript daemon start to start the broker. Pass --broker to Gateway commands or scripts to share the connection. Set DISCRIPT_SOCKET_PATH to specify a protected socket. Local clients can then connect without the Discord token. Give each bot a distinct socket and MCP port profile. Linux deployments can use the `deploy/systemd/discript@.service` unit from the repository.
 
 Keep the socket path unset to use the legacy token-derived endpoint. The explicit --broker option tells agents which session to use. Broker requests have a timeout and return structured BROKER_TIMEOUT or BROKER_UNAVAILABLE errors.
 

@@ -39,8 +39,10 @@ print({allowed: capabilities.list(), canWrite: capabilities.has("discord:write")
 capabilities.require("discord:read")
 ```
 
-Read-only previews do not require write access. approved ordinary mutations require
-`discord:write`. approved destructive operations additionally require
-`discord:admin`. If no function policy is configured, the direct CLI preserves its
-default behavior. Restricted hosts must set the policy before evaluating untrusted
-or agent-created scripts.
+Read-only previews do not require write access. Approved ordinary mutations require
+`discord:write`. Approved destructive operations require `discord:admin`.
+If no policy is configured, the direct CLI preserves its default behavior.
+Set the policy to control Discord operations.
+
+The policy controls Discord operations. Scripts can also read and write the process environment and import files.
+Run scripts only when the caller has the same authority as the process.

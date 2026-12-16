@@ -1,24 +1,37 @@
 # Release Notes
 
-## 19.0.0 — 2026-12-15
+## 19.0.0 — 2026-12-16
+
+### Added
+
+- Support explicit local socket paths for separate daemon profiles.
+- Allow remote direct commands to pass command options through MCP.
+- Find the execution tool across pages of the remote tool catalog.
+
+### Changed
+
+- Use the official MCP SDK and Fastify for MCP transports.
+- Share the Gateway runtime between the local broker and the MCP listener.
+- Expose help and discovery through MCP resources and prompts.
+- Update the Eliware runtime and validation dependencies to version 19.
+
+### Breaking changes
+
+- Replace the Eliware MCP wrapper dependencies with the official MCP SDK.
+- Use the `run_discript` tool for execution and MCP resources for help previously available through `discript_info`.
+
+### Migration
+
+- Update integrations that depend on the removed `discript_info` tool to read the corresponding MCP resources.
+- Keep direct command arguments in `commandOptions` when calling `run_discript`.
 
 ### Fixed
 
-- Enforce administrator access for destructive moderation and role removal.
+- Require administrator access for destructive moderation and role removal.
 - Preserve direct command options during remote execution.
 - Release script and broker resources when cleanup callbacks fail.
 - Preserve regular files at broker socket paths.
 - Release sleep listeners and prevent duplicate MCP discovery requests.
-
-### Changed
-
-- Replace the MCP wrappers with the official SDK and Fastify.
-- Preserve stdio, HTTP, and HTTPS transports, authentication, and bounded execution.
-- Add explicit daemon socket paths and shared Gateway transport options.
-- Update Eliware dependencies and repository checks to version 19.
-- Apply the approved package description and keywords.
-- Align source modules, tests, documentation, and repository conventions.
-- Complete 100% statement, branch, function, and line coverage.
 
 ## 1.0.10 — 2026-08-21
 

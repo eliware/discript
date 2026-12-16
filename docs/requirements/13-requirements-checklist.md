@@ -56,27 +56,24 @@ Each line represents one requirement and is marked `Fully complete`, `Half compl
 - [Fully complete] Discript has unit and integration tests for the current parser, runtime, CLI, command handlers, safety matrix, and functions.
 - [Fully complete] The parser and command lookup modules each have 100% coverage for statements, branches, functions, and lines.
 - [Fully complete] Discript has agent-focused examples and usage documentation covering lookup, guarded mutation workflows, exit processing, events, timers, callbacks, imports, and JSONL output.
-- [Fully complete] Discript is a public CLI package for npm, Git SSH, and `npm pack`. It includes an isolated installation check. Tags trigger provenance publishing.
+- [Fully complete] Discript is a public CLI package for npm, Git SSH, and `npm pack`. It includes an isolated installation check. The package enables provenance for approved publishing.
 
 ## Release and project status
 
-- [Fully complete] Repository visibility is public on GitHub.
-- [Fully complete] Main-branch CI passes on Ubuntu and Windows for the last pushed checkpoint.
-- [Fully complete] The latest release commit was pushed and checked by GitHub Actions on Ubuntu and Windows.
-- [Fully complete] The package is configured as public `@eliware/discript` with `publishConfig.access=public`. The current repository version is `1.0.9` and the release workflow checks tarball installation before publishing.
-- [Fully complete] Resolve public npm registry visibility for the published scoped package.
-- [Fully complete] Run release checks for the post-1.0.3 local changes. Later local changes continue to pass package, docs, lint, and CI checks.
-- [Fully complete] Push the accumulated local release-prepared commits after approval.
-- [Fully complete] Publish and check these operation npm patch release after npm visibility is resolved.
+The package version is recorded in `package.json`. The GitHub workflow runs validation on Ubuntu.
+The Knit deployment runs `npm ci` and `npm test` on the development host.
 
-## Current verification results
+## Verification
 
-- [Fully complete] `npm test` passes with 508 tests passed and 9 skipped at the latest local checkpoint.
-- [Fully complete] Script permission policies, such as `DISCRIPT_CAPABILITIES`, read/write/admin enforcement, and script introspection, are implemented and documented.
-- [Fully complete] Language compatibility metadata, function detection, and version requirements are implemented and documented.
-- [Fully complete] `npm run docs:check` passes with 114 Markdown files, 66 CLI commands, and 157 parsed examples at the latest local checkpoint.
-- [Fully complete] `npm run package:check` passes with an isolated tarball install and packaged `docs/README.md` assertion.
-- [Fully complete] CI runs `npm run docs:check` before tests on both configured operating systems.
-- [Fully complete] Executable documentation tests parse every `.ds` example and execute representative fundamentals.
-- [Fully complete] CLI command-handler modules have direct operation-level coverage. The command-handler scope reports 100% statements, functions, and lines, with remaining branch gaps in checks/preview/catalog paths.
-- [Fully complete] Read-only smoke cases used the configured `TEST_GUILD`, Examples include guild lookup, runtime lifecycle, dry-run checks, protected moderation, webhook and permission reads, and voice status.
+Run these checks from the repository root:
+
+`sh
+npm test
+npm run docs:check
+npm run package:check
+npm run lint
+npm run audit
+``
+
+Check the CI result for the exact release commit.
+Follow the [release checklist](../contributing/release-checklist.md) before publishing.

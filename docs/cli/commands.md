@@ -52,14 +52,15 @@ discript channels create --guild <guild-id> --name <name> --type voice --categor
 discript channels create --guild <guild-id> --name <name> --type category --yes
 discript channels update --channel <channel-id> --name <name> --yes
 discript channels update --channel <channel-id> --category <category-id> --position <number> --yes
-discript channels update --channel <channel-id> --uncategorized --yes
 discript channels delete --channel <channel-id> --yes
 discript voice status --guild <guild-id>
 discript voice join --channel <voice-channel-id> --yes
 discript voice leave --guild <guild-id> --yes
 ```
 
-The --category and --parent options set a parent category. The --uncategorized option removes the parent. Voice-user controls are:
+The `--category` and `--parent` options set a parent category. The channel update script method accepts `uncategorized: true` to remove the parent.
+
+Voice-user controls are:
 
 ```sh
 discript voice-users status --guild <guild-id> --user <user-id>
@@ -74,7 +75,7 @@ discript voice-users disconnect --guild <guild-id> --user <user-id> --yes
 ## Messages and threads
 
 ```sh
-discript messages send --channel <channel-id> --content <text>
+discript messages send --channel <channel-id> --content <text> --yes
 discript messages list --channel <channel-id> --limit <number>
 discript messages get --channel <channel-id> --message <message-id>
 discript messages edit --channel <channel-id> --message <message-id> --content <text> --yes

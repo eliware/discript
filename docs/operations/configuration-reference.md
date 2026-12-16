@@ -13,7 +13,7 @@ The daemon owns one Discord Gateway connection and its local socket broker. The 
 Use DISCRIPT_MCP_PORT for the primary listener. Use DISCRIPT_MCP_HTTP_PORT and DISCRIPT_MCP_HTTPS_PORT for separate listeners and redirects.
 HTTPS requires DISCRIPT_MCP_TLS_KEY_FILE and DISCRIPT_MCP_TLS_CERT_FILE.
 
-For multiple Linux daemons, keep one profile for each bot under `/etc/discript/<name>.env`, give each profile a distinct `DISCRIPT_SOCKET_PATH`, MCP ports, and credentials, and run the packaged `deploy/systemd/discript@.service` as `discript@<name>.service`. Use `/run/discript-<name>/` for sockets when using the template's `RuntimeDirectory`.
+For multiple Linux daemons, keep one profile for each bot under `/etc/discript/<name>.env`. Give each profile a distinct `DISCRIPT_SOCKET_PATH`, MCP ports, and credentials. Install the repository's `deploy/systemd/discript@.service` unit and run it as `discript@<name>.service`. Use `/run/discript-<name>/` for sockets when using the template's `RuntimeDirectory`.
 
 Select `DISCRIPT_MCP_AUTH_MODE=none`, `static`, `bearer-passthrough`, or `oauth2`. OAuth2 additionally requires issuer, resource, and introspection endpoint options. `DISCRIPT_MCP_ALLOWED_ORIGINS` is a comma-separated CORS allowlist.
 

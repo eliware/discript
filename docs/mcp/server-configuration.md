@@ -28,6 +28,9 @@ The listener also exposes a read-only GET /healthz endpoint. It reports the serv
 
 An authenticated request can include OAuth scopes. The run_discript tool maps inventory and previews to discord:read, approved non-destructive mutations to discord:write, and force-approved destructive operations to discord:admin. Configure the resource server baseline scopes accordingly. Static bearer authentication also supports deployments without scope claims.
 
+Destructive operations include timeouts and role removal. Scripts can read the server environment and import files.
+Grant script execution only to callers you trust with the server process.
+
 MCP script calls are finite by default, also when a script registers event handlers or timers. Those registrations are cleaned up when the call returns. Pass `keepAlive: true` only when the caller intentionally wants the request to remain active, and give a timeout or cancellation path for operational control.
 
 Created help resources and prompts are read from the installed command catalog and examples at request time. The server does not maintain a mutable resource cache or write list-change notifications. Clients that require new metadata must request again `resources/list`, `resources/read`, or `prompts/list` after a package/configuration change.
