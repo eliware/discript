@@ -1,8 +1,8 @@
 export default function createRunMcpClientHandler({ readSource, loadConfig, writeResult }) {
   return async function runMcpClient(action = "inspect", options, stdout, positionals = [], stdin) {
-    const callMcpClient = (await import("../../mcp/client/call-mcp-client.mjs")).default;
-    const inspectMcpServer = (await import("../../mcp/client/inspect-mcp-server.mjs")).default;
-    const runRemoteDiscript = (await import("../../mcp/client/run-remote-discript.mjs")).default;
+    const callMcpClient = (await import("../../../mcp/client/call-mcp-client.mjs")).default;
+    const inspectMcpServer = (await import("../../../mcp/client/inspect-mcp-server.mjs")).default;
+    const runRemoteDiscript = (await import("../../../mcp/client/run-remote-discript.mjs")).default;
     const mappedAction =
       action === "list-tools"
         ? "tools"

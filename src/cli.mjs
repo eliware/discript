@@ -1,4 +1,7 @@
-import createRunMcpClientHandler from "./cli/run/mcp-client.mjs";
+import runConfig from "./cli/run/config.mjs";
+import runMcp from "./cli/run/mcp.mjs";
+import validateMcpPort from "./cli/run/mcp/port.mjs";
+import createRunMcpClientHandler from "./cli/run/mcp/client.mjs";
 import createRunDaemonHandler from "./cli/run/daemon.mjs";
 import runBrokerCommand from "./cli/broker-output.mjs";
 import runBrokerScript from "./cli/broker-output/run-broker-script.mjs";
@@ -25,7 +28,6 @@ import executeInput from "./cli/script.mjs";
 import brokerRequest from "./broker/broker/request.mjs";
 import startGatewayBroker from "./broker/start-gateway-broker.mjs";
 import loadConfig from "./config/load-config.mjs";
-import redactedConfig from "./config/redacted/config.mjs";
 import validateConfig from "./config/validate-config.mjs";
 import withGatewayRetry from "./gateway/retry/with-gateway-retry.mjs";
 
@@ -90,18 +92,6 @@ export default async function run(argv = [], dependencies = {}) {
   }
 }
 
-function runConfig(options, stdout) {
-  const value = redactedConfig(loadConfig());
-  writeResult(value, { ...options, json: true }, stdout);
-  return value;
-}
-
-async function runMcp(options) {
-  const startMcpServer = (await import("./mcp/server/start-mcp-server.mjs")).default;
-  const config = loadConfig();
-  return startMcpServer({ config, stdio: options.stdio === true, token: config.token });
-}
-
 function runMcpClient(...args) {
   return createRunMcpClientHandler({ readSource, loadConfig, writeResult })(...args);
 }
@@ -115,14 +105,4 @@ function runDaemon(...args) {
     validateMcpPort,
     brokerRequest,
   })(...args);
-}
-
-function validateMcpPort(value) {
-  const port = Number(value);
-  if (!Number.isInteger(port) || port < 1 || port > 65535)
-    throw Object.assign(new Error("--mcp-port must be an integer between 1 and 65535."), {
-      code: "INVALID_MCP_PORT",
-      exitCode: 2,
-    });
-  return port;
 }

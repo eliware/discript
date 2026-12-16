@@ -1,4 +1,4 @@
-import "../../../test-fixtures/setup-env.mjs";
+import "../../../../test-fixtures/setup-env.mjs";
 import { describe, expect, jest, test } from "@jest/globals";
 
 const runRemoteDiscript = jest.fn(async (_config, input) => ({
@@ -6,29 +6,29 @@ const runRemoteDiscript = jest.fn(async (_config, input) => ({
   exitCode: 0,
   value: input,
 }));
-jest.unstable_mockModule("../../../src/mcp/client.mjs", () => {
+jest.unstable_mockModule("../../../../src/mcp/client.mjs", () => {
   const values = (() => ({ runRemoteDiscript }))();
   return { ...values, default: values["createMcpClientOptions"] };
 });
-jest.unstable_mockModule("../../../src/mcp/client/inspect-mcp-server.mjs", () => {
+jest.unstable_mockModule("../../../../src/mcp/client/inspect-mcp-server.mjs", () => {
   const values = (() => ({ runRemoteDiscript }))();
   return { ...values, default: runRemoteDiscript };
 });
-jest.unstable_mockModule("../../../src/mcp/client/call-mcp-client.mjs", () => {
+jest.unstable_mockModule("../../../../src/mcp/client/call-mcp-client.mjs", () => {
   const values = (() => ({ runRemoteDiscript }))();
   return { ...values, default: runRemoteDiscript };
 });
-jest.unstable_mockModule("../../../src/mcp/client/run-remote-discript.mjs", () => {
+jest.unstable_mockModule("../../../../src/mcp/client/run-remote-discript.mjs", () => {
   const values = (() => ({ runRemoteDiscript }))();
   return { ...values, default: values["runRemoteDiscript"] };
 });
 const executeInput = jest.fn(async () => 1);
-jest.unstable_mockModule("../../../src/cli/script.mjs", () => {
+jest.unstable_mockModule("../../../../src/cli/script.mjs", () => {
   const values = (() => ({ executeInput }))();
   return { ...values, default: values["executeInput"] };
 });
 
-const run = (await import("../../../src/cli.mjs")).default;
+const run = (await import("../../../../src/cli.mjs")).default;
 
 describe("configured MCP client CLI mode", () => {
   const original = {
@@ -64,7 +64,7 @@ describe("configured MCP client CLI mode", () => {
 });
 
 test("routes MCP actions and sends their results to the output", async () => {
-  const { default: createHandler } = await import("../../../src/cli/run/mcp-client.mjs");
+  const { default: createHandler } = await import("../../../../src/cli/run/mcp/client.mjs");
   const readSource = jest.fn(async (_args, options) =>
     options.commandInput
       ? { kind: "command", command: ["guilds", "list"] }
