@@ -19,6 +19,23 @@ test("rejects a server without the execution tool", async () => {
   });
 });
 
+test("finds the execution tool on later pages and stops repeated cursors", async () => {
+  const listTools = jest
+    .fn()
+    .mockResolvedValueOnce({ tools: [], nextCursor: "next" })
+    .mockResolvedValueOnce({ tools: [{ name: "run_discript" }] });
+  await subject({ listTools }, {});
+  expect(listTools).toHaveBeenLastCalledWith({ cursor: "next" });
+  await expect(
+    subject(
+      {
+        listTools: async () => ({ tools: [], nextCursor: "repeat" }),
+      },
+      {},
+    ),
+  ).rejects.toMatchObject({ code: "REMOTE_TOOL_UNAVAILABLE" });
+});
+
 test("exports the module entry point", () => {
   expect(subject).toEqual(expect.any(Function));
 });
