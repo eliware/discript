@@ -94,24 +94,40 @@ test("discovers and executes through a separate HTTP server process", async () =
     [fileURLToPath(new URL("../../bin/discript.mjs", import.meta.url)), "mcp"],
     {
       env: {
-        ...process.env,
+        ...Object.fromEntries(
+          Object.entries(process.env).filter(
+            ([key]) => !/^(DISCRIPT_|DISCORD_|TEST_GUILD$)/i.test(key),
+          ),
+        ),
+        DISCRIPT_TEST_MODE: "1",
         DISCRIPT_MCP_PORT: String(port),
         DISCRIPT_MCP_AUTH_MODE: "none",
       },
       stdio: ["ignore", "pipe", "pipe"],
     },
   );
+  const closed = new Promise((resolve) => {
+    child.once("close", resolve);
+    child.once("error", resolve);
+  });
   let client;
   try {
-    for (let attempt = 0; attempt < 40; attempt += 1) {
+    let ready = false;
+    for (let attempt = 0; attempt < 200 && child.exitCode === null; attempt += 1) {
       try {
-        const health = await fetchLocal(`http://127.0.0.1:${port}/healthz`);
-        if (health.ok) break;
+        const health = await fetchLocal(`http://127.0.0.1:${port}/healthz`, {
+          signal: AbortSignal.timeout(1000),
+        });
+        if (health.ok) {
+          ready = true;
+          break;
+        }
       } catch {
         /* The child may still be starting. */
       }
       await delay(100);
     }
+    if (!ready) throw new Error("The MCP test server did not become ready.");
     client = await mcpClient({
       url: `http://127.0.0.1:${port}/mcp`,
       reconnect: false,
@@ -133,8 +149,7 @@ test("discovers and executes through a separate HTTP server process", async () =
     });
   } finally {
     await client?.close();
-    const closed = new Promise((resolve) => child.once("close", resolve));
     child.kill("SIGTERM");
     await closed;
   }
-}, 30000);
+}, 45000);
