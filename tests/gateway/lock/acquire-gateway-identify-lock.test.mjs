@@ -35,3 +35,18 @@ test("uses the default lock directory and wait values", async () => {
   await lock.release();
   expect(rm).toHaveBeenCalledWith(lock.path, { recursive: true, force: true });
 });
+
+test("retries a competing lock before the deadline", async () => {
+  jest.resetModules();
+  const mkdir = jest
+    .fn()
+    .mockRejectedValueOnce(Object.assign(new Error("Lock exists."), { code: "EEXIST" }))
+    .mockResolvedValueOnce(undefined);
+  const rm = jest.fn(async () => {});
+  jest.unstable_mockModule("node:fs/promises", () => ({ mkdir, rm }));
+  const { default: acquire } =
+    await import("../../../src/gateway/lock/acquire-gateway-identify-lock.mjs");
+  const lock = await acquire({ token: "test", wait: 1000, poll: 1 });
+  expect(mkdir).toHaveBeenCalledTimes(2);
+  await lock.release();
+});
