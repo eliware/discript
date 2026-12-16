@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Use one numbered Markdown file per durable architectural decision. Each record should include context, decision, alternatives, consequences, and status.
+Use one numbered Markdown file for each lasting architectural decision. Each record must include context, decision, alternatives, consequences, and status.
 
 Planned records:
 
@@ -9,4 +9,3 @@ Planned records:
 - `0003-json-and-exit-code-contract.md`
 - `0004-discord-adapter-over-mcp.md`
 - `0005-1-to-1-source-test-mapping.md`
-

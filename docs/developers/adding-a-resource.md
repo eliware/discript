@@ -7,4 +7,3 @@
 5. Classify reads, mutations, and destructive operations in the safety layer.
 6. Add 1:1 unit tests and live tests only when the operation is safe to isolate.
 7. Update `docs/discord/crud-matrix.md`, examples, specs, and README only for user-visible behavior.
-

@@ -3,12 +3,12 @@
 Discript supports both sides of an MCP workflow:
 
 - `discript mcp --stdio` exposes the Discript engine to a local harness.
-- `discript daemon start` can expose the shared Gateway runtime over HTTP or HTTPS.
+- `discript daemon start` can expose the shared Gateway runtime with HTTP or HTTPS.
 - `discript mcp-client` inspects and invokes a configured remote MCP server.
 
-The server exposes one execution tool, `run_discript`, plus help resources and workflow prompts. The client can discover those capabilities before running a script.
+The server exposes one execution tool, `run_discript`, plus help resources and workflow prompts. The client can find those functions before running a script.
 
-Discript uses standard MCP initialization and capability discovery. The installed MCP SDK does not expose a `server/discover` registration surface, so Discript does not invent a private endpoint; instructions, tools, resources, prompts, resource templates, and OAuth protected-resource metadata provide the compatible discovery surface. A future SDK that standardizes `server/discover` can be adopted without changing normal initialization.
+Discript uses standard MCP initialization and tool discovery. The installed MCP SDK does not expose a `server/discover` registration surface, so Discript does not invent a private endpoint. Instructions, tools, resources, prompts, resource templates, and OAuth protected-resource metadata provide the supported discovery methods. A future SDK that standardizes `server/discover` can be adopted without changing default initialization.
 
 ## Local stdio server
 
@@ -31,4 +31,12 @@ cat examples/list-guilds.ds | discript mcp-client run --json
 discript mcp-client call --tool run_discript --arguments '{"command":["guilds","list"],"dryRun":true}' --json
 ```
 
-Remote client requests have configurable timeouts and output limits. Destructive actions still require explicit `force`/`-y` approval at the execution boundary.
+Remote client requests have configurable timeouts and output limits. Destructive actions also require explicit `force`/`-y` approval at the execution boundary.
+
+## MCP implementation
+
+Discript uses the official MCP SDK for protocol messages and client transports.
+Fastify processes HTTP and HTTPS requests.
+The server creates a separate SDK session for each HTTP request.
+The stdio transport keeps one SDK server for the process.
+OAuth requests require complete token introspection and the configured scopes.

@@ -1,4 +1,4 @@
-# Syntax quick start
+# Syntax short start
 
 ```ds
 // Read, branch, and print a result.

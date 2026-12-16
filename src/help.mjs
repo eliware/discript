@@ -1,10 +1,12 @@
-import { createRequire } from 'node:module';
+import { readFileSync } from "node:fs";
 
-const require = createRequire(import.meta.url);
-export const VERSION = require('../package.json').version;
+export const VERSION = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+).version;
 
-export function helpText() {
-  return `Usage: discript [options] [script-file]\n\n` +
+export default function helpText() {
+  return (
+    `Usage: discript [options] [script-file]\n\n` +
     `Execute Discord commands or Discript source.\n\n` +
     `Input:\n` +
     `  discript <resource> <operation>  Run a direct command\n` +
@@ -35,5 +37,6 @@ export function helpText() {
     `  --direct             Force direct one-shot execution\n` +
     `  --timeout <ms>       Set an execution timeout\n` +
     `  -h, --help           Show this help\n` +
-    `  -v, --version        Show the installed version`;
+    `  -v, --version        Show the installed version`
+  );
 }

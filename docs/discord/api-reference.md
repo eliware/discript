@@ -1,6 +1,6 @@
 # Discord API reference
 
-The script API is rooted at `discord`. Methods return normalized plain objects or arrays, not Discord.js collections. IDs are strings. Mutating methods accept an options object where supported, commonly including `dryRun`, `force`, and `reason`.
+The script API is rooted at `discord`. Methods return converted plain objects or arrays, not Discord.js collections. IDs are strings. Mutating methods accept an options object where supported, commonly such as `dryRun`, `force`, and `reason`.
 
 ## Root and guild paths
 
@@ -10,7 +10,7 @@ discord.guilds.list()
 guild = discord.guilds.get(guildId)
 ```
 
-Guild handles expose `channels`, `roles`, `members`, `invites`, `scheduledEvents`, `emojis`, and `stickers`. Global channel lookup is `discord.channels.get(channelId)`.
+Guild processes expose `channels`, `roles`, `members`, `invites`, `scheduledEvents`, `emojis`, and `stickers`. Global channel lookup is `discord.channels.get(channelId)`.
 
 ## Guild resources
 
@@ -75,8 +75,8 @@ guild.scheduledEvents.delete(eventId, options)
 
 ## Result conventions
 
-List methods return arrays. Mutation results commonly include an identifier and a flag such as `{created: true}`, `{updated: true}`, `{deleted: true}`, `{kicked: true}`, or `{banned: true}`. Dry-run results include `dryRun: true` and the target/settings that would be used. Resource-specific fields follow the normalized adapter output.
+List methods return arrays. Mutation results commonly include an identifier and a flag such as `{created: true}`, `{updated: true}`, `{deleted: true}`, `{kicked: true}`, or `{banned: true}`. Dry-run results include `dryRun: true` and the target/options that can be used. Resource-specific fields follow the converted adapter output.
 
-## Capability boundaries
+## Function boundaries
 
-Guild creation/deletion is `N/A`. Member deletion is represented by kick or ban. Discord permissions, bot hierarchy, managed roles, rate limits, and resource ownership can still reject a validly shaped call; callers must handle the resulting stable error and process status.
+Guild creation/deletion is `N/A`. Member deletion is represented by kick or ban. Discord permissions, bot hierarchy, managed roles, rate limits, and resource ownership can also reject a validly shaped call. Callers must process the resulting stable error and process status.

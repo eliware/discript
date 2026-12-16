@@ -1,7 +1,7 @@
 # Members and moderation
 
-Member workflows can inspect members and apply supported moderation actions such as timeout, role changes, kick, and ban when the bot's hierarchy and permissions allow them. “Deleting” a member means kicking or banning; Discord does not provide a generic member-delete operation.
+Member workflows can inspect members and apply timeouts, role changes, kicks, and bans. The bot needs sufficient permissions and a role higher than the target role. Discord has no general member deletion operation.
 
-Moderation is consequential. Preview the target and reason with dry-run, require `--yes`/`-y` or script-level approval for kick, ban, and bulk changes, and record a safe audit result without exposing tokens or private content. Never assume a display name uniquely identifies a member; prefer IDs.
+Use dry-run to preview the target and cause. Require --yes, -y, or script-level approval for kicks, bans, and bulk changes. Record a safe audit result without exposing tokens or private content. Multiple members can have the same name. Use IDs.
 
 See [approval gates](../agents/approval-gates.md), [destructive operations](../user-guide/destructive-operations.md), and [permissions](permissions.md).

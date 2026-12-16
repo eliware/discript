@@ -1,6 +1,6 @@
 # MCP deployment examples
 
-These profiles are starting points. Keep secrets in `~/.discript.env`, a secret manager, or the service environment; do not commit the values shown here.
+These profiles are starting points. Keep secrets in `~/.discript.env`, a secret manager, or the server environment. Do not commit the values shown here.
 
 ## Local stdio
 
@@ -43,7 +43,7 @@ DISCRIPT_MCP_AUTH_TOKEN=read-from-a-secret-manager
 DISCRIPT_MCP_ALLOWED_ORIGINS=https://agent.example.com
 ```
 
-Clients must validate the certificate chain. Do not disable TLS verification in production. Rotate the certificate and bearer token independently, and restrict the listener with a firewall or reverse proxy.
+Clients must check the certificate chain. Do not disable TLS verification in production. Replace the certificate and bearer token independently, and limit the listener with a firewall or `reverse proxy`.
 
 ## HTTPS with OAuth2 introspection
 
@@ -66,7 +66,7 @@ DISCRIPT_MCP_OAUTH_REQUIRED_SCOPES=discord:read
 DISCRIPT_MCP_ALLOWED_ORIGINS=https://agent.example.com
 ```
 
-Discript maps authenticated execution to `discord:read`, `discord:write`, and `discord:admin`. Grant only the baseline scopes appropriate to the deployment; force-approved destructive operations require the administrative scope.
+Discript maps authenticated execution to `discord:read`, `discord:write`, and `discord:admin`. Grant only the baseline scopes applicable to the deployment. Force-approved destructive operations require the administrative scope.
 
 Start any configured server profile with:
 
@@ -74,7 +74,7 @@ Start any configured server profile with:
 discript daemon start
 ```
 
-Verify readiness without invoking a Discord mutation:
+Check readiness without invoking a Discord mutation:
 
 ```sh
 curl --fail https://discript.example.com:8443/healthz

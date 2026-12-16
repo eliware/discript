@@ -9,4 +9,3 @@
 - `monitoring.md` — health checks, logs, and exit statuses.
 - `incident-response.md` — operational response playbook.
 - `compatibility.md` — Node, Discord, and package compatibility policy.
-

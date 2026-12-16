@@ -1,9 +1,12 @@
-export function createTokenStream(tokens) {
+export default function createTokenStream(tokens) {
   let index = 0;
   return {
     peek: () => tokens[index],
     match(type) {
-      if (tokens[index]?.value === type || tokens[index]?.type === type) { index += 1; return true; }
+      if (tokens[index]?.value === type || tokens[index]?.type === type) {
+        index += 1;
+        return true;
+      }
       return false;
     },
     consume(type, message, syntaxError) {

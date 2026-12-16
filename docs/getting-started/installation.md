@@ -15,4 +15,4 @@ npm install -g @eliware/discript
 discript guilds list --json
 ```
 
-The bot must be able to see the guilds it will target. Mutating workflows additionally require the corresponding Discord permissions.
+The bot can see the guilds it will target. Mutating workflows additionally require the corresponding Discord permissions.

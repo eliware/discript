@@ -14,4 +14,3 @@
 - `invites-and-events.md`
 - `emojis-and-stickers.md`
 - `voice.md`
-

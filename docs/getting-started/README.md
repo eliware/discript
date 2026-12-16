@@ -6,4 +6,3 @@
 - `first-script.md` — create and run a `.ds` script.
 - `stdin-and-inline.md` — `-e` and piped script workflows.
 - `troubleshooting.md` — common setup and permission failures.
-

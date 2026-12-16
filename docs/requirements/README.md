@@ -1,0 +1,15 @@
+# Requirements
+
+- [01-discord-scripting-language](01-discord-scripting-language.md)
+- [02-command-line-execution](02-command-line-execution.md)
+- [03-script-execution](03-script-execution.md)
+- [04-values-and-composition](04-values-and-composition.md)
+- [05-runtime-lifecycle](05-runtime-lifecycle.md)
+- [06-events-and-concurrency](06-events-and-concurrency.md)
+- [07-discord-capability-surface](07-discord-capability-surface.md)
+- [08-shared-eliware-runtime](08-shared-eliware-runtime.md)
+- [09-agent-cli-input](09-agent-cli-input.md)
+- [10-machine-readable-output](10-machine-readable-output.md)
+- [11-cli-and-language-contract](11-cli-and-language-contract.md)
+- [12-safety-and-exit-status](12-safety-and-exit-status.md)
+- [13-requirements-checklist](13-requirements-checklist.md)

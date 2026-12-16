@@ -10,4 +10,3 @@ print({guild: guild.name, channels: channels})
 ```
 
 Run it with `discript inventory.ds --json`. Scripts may be stored files, passed with `-e`, or piped on standard input.
-

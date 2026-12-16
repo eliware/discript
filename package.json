@@ -1,93 +1,123 @@
 {
-    "name": "@eliware/discript",
-    "version": "1.0.10",
-    "description": "Safe Discord scripting language and CLI for developers, AI agents, and automation.",
-    "private": false,
-    "main": "bin/discript.mjs",
-    "scripts": {
-        "start": "node bin/discript.mjs",
-        "test": "npx --node-options=\"--experimental-vm-modules --no-warnings\" jest --detectOpenHandles --silent --coverage",
-        "test:mcp": "npx --node-options=\"--experimental-vm-modules --no-warnings\" jest --detectOpenHandles --silent --runInBand tests/mcp.test.mjs tests/mcp-client.test.mjs tests/mcp-e2e.test.mjs",
-        "test:gaps": "npm test 2>&1 | grep '|' | grep -vF '|     100 |      100 |     100 |     100 |'",
-        "test:live": "DISCRIPT_LIVE=1 npx --node-options=\"--experimental-vm-modules --no-warnings\" jest tests/runtime.test.mjs --runInBand",
-        "test:live:mutations": "DISCRIPT_LIVE=1 DISCRIPT_LIVE_MUTATIONS=1 npx --node-options=\"--experimental-vm-modules --no-warnings\" jest tests/runtime.test.mjs --runInBand",
-        "pack": "npm pack --dry-run",
-        "pack:check": "npm run package:check",
-        "package:check": "node scripts/verify-package.mjs",
-        "docs:check": "node scripts/check-docs.mjs",
-        "lint": "npx oxlint ."
+  "name": "@eliware/discript",
+  "version": "19.0.0",
+  "type": "module",
+  "description": "Scripting language and CLI for controlled Discord automation with structured results and explicit side-effect controls.",
+  "keywords": [
+    "ai-agents",
+    "approval-controls",
+    "automation",
+    "cli",
+    "discord",
+    "mcp",
+    "scripting-language"
+  ],
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "main": "bin/discript.mjs",
+  "bin": {
+    "discript": "bin/discript.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "AGENTS.md",
+    "SPEC.md",
+    "LICENSE",
+    "RELEASE_NOTES.md",
+    "specs/",
+    "docs/",
+    "package.json"
+  ],
+  "scripts": {
+    "start": "node bin/discript.mjs",
+    "test": "eliware-test",
+    "test:mcp": "eliware-test tests/mcp/client.test.mjs tests/mcp/limits.test.mjs tests/mcp/sdk-client.test.mjs tests/mcp/server.test.mjs tests/mcp/response.test.mjs tests/mcp/client/bounded.test.mjs tests/mcp/client/call-mcp-client.test.mjs tests/mcp/client/discover-execution-server.test.mjs tests/mcp/client/inspect-mcp-server.test.mjs tests/mcp/client/normalize-remote-response.test.mjs tests/mcp/client/parse/arguments.test.mjs tests/mcp/client/parse/tool-text.test.mjs tests/mcp/client/request-with-limits.test.mjs tests/mcp/client/run-remote-discript.test.mjs tests/mcp/server/authenticate.test.mjs tests/mcp/server/close-mcp-server.test.mjs tests/mcp/server/create-server.test.mjs tests/mcp/server/start-mcp-server.test.mjs tests/mcp/server/values.test.mjs tests/mcp/tools/discript/info.test.mjs tests/mcp/tools/discript/prompts.test.mjs tests/mcp/tools/run/discript-scope.test.mjs tests/mcp/tools/run/discript.test.mjs",
+    "test:gaps": "node bin/coverage-gaps.mjs",
+    "test:live": "node bin/live-tests.mjs",
+    "test:live:mutations": "node bin/live-tests.mjs --mutations",
+    "pack": "npm pack --dry-run",
+    "pack:check": "npm run package:check",
+    "package:check": "node scripts/verify-package.mjs",
+    "docs:check": "node scripts/check-docs.mjs",
+    "lint": "eliware-test --lint",
+    "audit": "eliware-test --audit",
+    "format": "eliware-test --format",
+    "format:check": "eliware-test --format-check"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "@discordjs/rest": "^2.6.3",
+    "@discordjs/voice": "^0.19.2",
+    "@eliware/common": "^19.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eliware/test": "^19.0.0"
+  },
+  "jest": {
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "lines": 100,
+        "functions": 100,
+        "statements": 100
+      }
     },
-    "repository": {
-        "type": "git",
-        "url": "git+ssh://git@github.com/eliware/discript.git"
-    },
-    "keywords": [
-        "discord",
-        "discord-bot",
-        "automation",
-        "scripting-language",
-        "cli",
-        "ai-agents",
-        "mcp"
+    "collectCoverageFrom": [
+      "src/**/*.mjs"
     ],
-    "engines": {
-        "node": ">=26"
-    },
-    "type": "module",
-    "jest": {
-        "setupFiles": [
-            "<rootDir>/tests/setup-env.mjs"
-        ]
-    },
-    "bugs": {
-        "url": "https://github.com/eliware/discript/issues"
-    },
-    "homepage": "https://github.com/eliware/discript#readme",
-    "publishConfig": {
-        "access": "public"
-    },
-    "files": [
-        "bin",
-        "src",
-        "examples",
-        "README.md",
-        "SPEC.md",
-        "specs",
-        "docs"
+    "testMatch": [
+      "**/tests/**/*.test.mjs"
     ],
-    "bin": {
-        "discript": "bin/discript.mjs"
-    },
-    "dependencies": {
-        "@discordjs/rest": "^2.6.3",
-        "@discordjs/voice": "^0.19.2",
-        "@eliware/common": "^1.1.8",
-        "@eliware/mcp-client": "^1.1.4",
-        "@eliware/mcp-server": "^1.1.8",
-        "discord.js": "^14.27.0",
-        "dotenv": "^17.4.2"
-    },
-    "devDependencies": {
-        "jest": "^30.4.2",
-        "oxlint": "^1.79.0"
-    },
-    "prettier": {
-      "printWidth": 100,
-      "tabWidth": 2,
-      "useTabs": false,
-      "semi": true,
-      "singleQuote": false,
-      "quoteProps": "as-needed",
-      "jsxSingleQuote": false,
-      "trailingComma": "all",
-      "bracketSpacing": true,
-      "bracketSameLine": false,
-      "arrowParens": "always",
-      "proseWrap": "preserve",
-      "endOfLine": "lf"
-    },
-    "eliware": {
-      "id": "E-3030",
-      "apply": ["general", "application", "cli", "mcp-server"]
-    }
+    "testEnvironment": "node",
+    "coverageReporters": [
+      "text",
+      "json-summary"
+    ]
+  },
+  "prettier": {
+    "printWidth": 100,
+    "tabWidth": 2,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": false,
+    "quoteProps": "as-needed",
+    "jsxSingleQuote": false,
+    "trailingComma": "all",
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    "arrowParens": "always",
+    "proseWrap": "preserve",
+    "endOfLine": "lf"
+  },
+  "author": "Eliware <eliware@eliware.org>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eliware/discript.git"
+  },
+  "homepage": "https://github.com/eliware/discript#readme",
+  "bugs": {
+    "url": "https://github.com/eliware/discript/issues"
+  },
+  "eliware": {
+    "id": "E-4100",
+    "apply": [
+      "general",
+      "application",
+      "cli"
+    ]
+  }
 }

@@ -9,6 +9,6 @@
 - `runtime-lifecycle.md` — startup, concurrency, timers, handlers, timeout, and shutdown.
 - `events-and-handlers.md` — listeners, handler scope, and process lifetime.
 - `errors-and-status.md` — exceptions, `exit()`, and branchable status values.
-- `module-system.md` — imports and reusable script modules.
+- `module-system.md` — imports and shared script modules.
 - `standard-library.md` — bounded collection, range, and time helpers.
 - `grammar.md` — maintained grammar reference.

@@ -10,5 +10,4 @@ State-mutating operations expose a dry-run path. Destructive operations require 
 
 ## Consequences
 
-Agents can plan and validate changes without modifying Discord. Scripts can carry their approval policy with the operation. Every new mutation must be classified and tested in both preview and approved modes.
-
+Agents can plan and validate changes without modifying Discord. Scripts can include the approval policy with each operation. Classify every new mutation. Test both preview and approved modes.

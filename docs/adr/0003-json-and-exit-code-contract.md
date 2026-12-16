@@ -10,5 +10,4 @@ The CLI returns process exit statuses and supports structured JSON/JSONL output.
 
 ## Consequences
 
-Machine consumers do not need to scrape human output. Exit codes and stable error codes become compatibility concerns and must be documented when added.
-
+Machine consumers must not parse human output. Exit codes and stable error codes become compatibility concerns and must be documented when added.

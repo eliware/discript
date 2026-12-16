@@ -1,6 +1,6 @@
 # Stdin and inline scripts
 
-Use stdin when an agent or shell pipeline generates a temporary Discript program:
+Use stdin when an agent or shell pipeline creates a temporary Discript script:
 
 ```sh
 printf 'print(discord.guilds.list())\n' | discript

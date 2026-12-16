@@ -1,7 +1,7 @@
 # Agent integration
 
-- `designing-agent-workflows.md` — plan, validate, approve, apply.
-- `end-to-end-workflow.md` — complete inventory, approval, apply, verify, and branching flow.
+- `designing-agent-workflows.md` — plan, check, authorize, apply.
+- `end-to-end-workflow.md` — complete inventory, approval, apply, check, and branching flow.
 - `stdin-protocol.md` — execute ephemeral scripts without files.
 - `json-contract.md` — machine-readable success and error output.
 - `approval-gates.md` — external and script-level mutation approval.

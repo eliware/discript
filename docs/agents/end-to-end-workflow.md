@@ -1,17 +1,17 @@
 # End-to-end agent workflow
 
-Discript is designed for a two-phase agent loop: produce an inspectable plan, then apply that plan only after an explicit approval decision. The same `.ds` source can be supplied as a file, inline source, or stdin.
+Discript is intended for a two-phase agent loop: produce an inspectable plan, then apply that plan only after an explicit approval decision. The same `.ds` source can be supplied as a file, inline source, or stdin.
 
-## 1. Establish the target
+## 1. Set the target
 
-The harness supplies the target through environment variables rather than asking the script to guess:
+The harness supplies the target through environment variables without asking the script to guess:
 
 ```sh
 export TEST_GUILD=1539674201659809822
 export TARGET_CHANNEL=1539727398747250768
 ```
 
-The bot token should come from a secret store or protected process environment. Never put it in generated source or plan output.
+The bot token must come from a secret store or protected process environment. do not put it in created source or plan output.
 
 ## 2. Inventory before planning
 
@@ -25,11 +25,11 @@ if [ "$status" -ne 0 ]; then
 fi
 ```
 
-The harness should validate that the returned guild ID and name match the intended target before constructing mutations.
+The harness must check that the returned guild ID and name match the intended target before constructing mutations.
 
-## 3. Generate a dry-run plan
+## 3. Create a dry-run plan
 
-A plan script should use `dryRun: true` and emit explicit operation records:
+A plan script must use `dryRun: true` and write explicit operation records:
 
 ```text
 guildId = env.TEST_GUILD
@@ -50,9 +50,9 @@ discript plan.ds --json > plan.json
 
 The plan is advisory, not a lock: the harness must revalidate the target before apply.
 
-## 4. Obtain explicit approval
+## 4. Get explicit approval
 
-Approval belongs outside the generated script when an agent or human must review the plan. A harness should display the target, operation count, destructive operations, and exact approval scope. It should not turn `dryRun` into `force` automatically.
+Approval belongs outside the created script when an agent or human must examine the plan. A harness must show the target, operation count, destructive operations, and exact approval scope. It must not turn `dryRun` into `force` automatically.
 
 ```sh
 if [ "${APPROVED:-false}" != "true" ]; then
@@ -61,7 +61,7 @@ if [ "${APPROVED:-false}" != "true" ]; then
 fi
 ```
 
-For unattended workflows, approval can be supplied as a signed job input or a protected environment value. Do not treat the presence of a guild ID as approval.
+For unattended workflows, supply approval as a signed job input or a protected environment value. A guild ID alone does not grant approval.
 
 ## 5. Apply with script-level approval
 
@@ -84,9 +84,9 @@ The equivalent direct command uses `--yes`:
 DISCRIPT_APPROVED=true discript apply.ds --json
 ```
 
-## 6. Verify the result
+## 6. Check the result
 
-After applying, fetch the resource again and compare its ID, name, type, parent, permissions, or message content with the intended state. Treat verification failure as a distinct outcome from apply failure.
+After applying, fetch the resource again and compare its ID, name, type, parent, permissions, or message content with the intended state. read verification failure as a distinct outcome from apply failure.
 
 ```text
 created = guild.channels.create("agent-managed", {type: "text", force: true})
@@ -97,19 +97,19 @@ if (verified.name != "agent-managed") {
 print({phase: "verified", channel: verified})
 ```
 
-For multi-step workflows, record each created ID and provide a compensating cleanup path for partial failure. Discord operations are not transactional.
+For multi-step workflows, record each created ID and give a compensating cleanup path for incomplete failure. Discord operations are not transactional.
 
 ## Exit-code decision tree
 
-| Status | Agent action |
-| ---: | --- |
-| `0` | Continue and record success. |
-| `1` | Inspect runtime/resource failure; retry only after inventory. |
-| `2` | Correct input or obtain approval; do not retry unchanged. |
-| `3` | Fix generated source before execution. |
-| `4` | Repair token/configuration through the secret/config path. |
-| `5` | Check Discord permissions, hierarchy, access, and rate limits. |
-| `6` | Treat as timeout; inspect whether remote work completed before retry. |
+|         Status | Agent action                                                                     |
+| -------------: | -------------------------------------------------------------------------------- |
+|            `0` | Continue and record success.                                                     |
+|            `1` | Inspect runtime/resource failure. Retry only after inventory.                    |
+|            `2` | Correct input or get approval. Do not retry unchanged.                           |
+|            `3` | Fix generated source before execution.                                           |
+|            `4` | Repair token/configuration through the secret/config path.                       |
+|            `5` | Check Discord permissions, hierarchy, access, and rate limits.                   |
+|            `6` | Read as timeout. Inspect if remote work completed before retry.                  |
 | Custom nonzero | Follow the script’s documented branch, such as rollback or verification failure. |
 
 ## Safe harness checklist

@@ -1,0 +1,12 @@
+version: "19.0"
+description: Repository guidance for Discript.
+directives:
+  - id: E-4100.0
+    dos:
+      - Preserve the shared Discord adapter across CLI, daemon, and MCP transports.
+      - Support dry runs for mutations.
+      - Require explicit approval for destructive operations.
+      - Redact secrets from output.
+    donts:
+      - Do not require live Discord credentials for default tests.
+      - Do not publish or change versions without approval.

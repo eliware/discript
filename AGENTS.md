@@ -1,42 +1,54 @@
 # AGENTS.md
 
-## Project purpose
+## Project
 
-Discript is an ESM Node.js scripting language and CLI for Discord automation. It serves human developers and AI agents through direct commands, `.ds` files, stdin, a reusable local daemon, and MCP transports.
+See README.md for repository purpose, ownership, and scope.
 
-## Repository map
+## Scope and boundaries
 
-- `bin/` — executable CLI entry point.
-- `src/parser/` — tokenizer, syntax parsing, operators, and parser errors.
-- `src/` — evaluator, runtime, Discord adapter, CLI, broker, and MCP integration.
-- `tests/` — deterministic unit tests with implementation-to-test mapping.
-- `examples/` — runnable `.ds` tutorials and workflow templates.
-- `docs/` — maintained user, language, Discord, agent, developer, MCP, operations, and contributor guides.
-- `specs/` and `SPEC.md` — product requirements and behavior contracts.
+Keep requirements in their authoritative specifications.
 
-## Development commands
+## Layout
 
-```bash
-npm install
-npm test
-npm run test:gaps
-npm run lint
-npm run docs:check
-npm run package:check
-```
+Use README.md and specs/README.md to find maintained files.
 
-Default tests must not require a Discord token, a live guild, or a user's home `.env`. Opt-in live checks use `TEST_GUILD` and isolated credentials.
+## Development
 
-## Implementation guidance
+Give each source and test module one cohesive purpose.
 
-Keep modules small and single-purpose. Preserve the parser public entry point, shared Discord adapter boundary, structured JSON output, stable error/exit codes, and cleanup on every success and failure path. Do not duplicate Discord API logic in CLI handlers or transports.
+## Validation
 
-All transports must preserve the same safety model: mutations support dry-run, destructive operations require explicit `--yes`/`-y` or script-level approval, and secrets are redacted from output. Daemon and MCP work must account for connection reuse, bounded concurrency, authentication, TLS, and graceful shutdown.
+Use Node.js 26 or later and native ESM for maintained JavaScript modules.
+Run npm test for aggregate validation.
+Run npm run lint for lint checks.
+Run npm run audit for dependency checks.
+Run npm run format to format files.
+Run npm run format:check to check formatting.
 
-## Tests and documentation
+## Security
 
-Prefer one test file per implementation module under the matching `tests/` path. Add focused tests for success, validation, error, cleanup, safety, and transport behavior; do not add tests only to inflate coverage. User-visible changes also update relevant specs, examples, and docs. Run `npm run docs:check` after link or example changes.
+Keep credentials, secret values, private data, and runtime state out of Git.
 
-## Security and release
+## Changes
 
-Never commit `.env` files, bot tokens, webhook URLs, TLS private keys, or raw sensitive Discord payloads. Review package contents with `npm pack --dry-run` and follow `docs/operations/release.md` and `docs/contributing/release-checklist.md` before publishing. Do not bump versions, tag, or publish unless explicitly requested.
+Keep each source and test module focused on one responsibility.
+Update RELEASE_NOTES.md for each user-visible change.
+
+## Application
+
+Preserve the parser entry point and the shared Discord adapter.
+Support dry runs and explicit approval for destructive operations.
+Run default tests without live Discord credentials.
+
+Run focused tests first during development.
+Run one test file with `npm test -- tests/path/to/example.test.mjs`.
+Run multiple test files with `npm test -- tests/path/to/first.test.mjs tests/path/to/second.test.mjs`.
+Prevent repeated full-suite runs during development.
+
+Run the full `npm test` suite for final validation before a commit.
+
+## CLI
+
+Keep help and version commands read-only.
+Document commands, arguments, errors, and exit codes.
+Preserve structured output across transports.

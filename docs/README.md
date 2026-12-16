@@ -4,7 +4,7 @@ This directory contains the maintained documentation for Discript. The structure
 
 ## Documentation map
 
-- [Overview](overview/README.md) — what Discript is and how its pieces fit together.
+- [Overview](overview/README.md) — what Discript is and how its pieces match together.
 - [Getting started](getting-started/README.md) — installation, credentials, and first commands.
 - [User guide](user-guide/README.md) — everyday CLI and script workflows.
 - [Language](language/README.md) — the `.ds` language and runtime behavior.
@@ -12,10 +12,128 @@ This directory contains the maintained documentation for Discript. The structure
 - [Discord](discord/README.md) — Discord resources, permissions, and CRUD coverage.
 - [Agent integration](agents/README.md) — stdin, JSON, approvals, and harness patterns.
 - [Developer guide](developers/README.md) — architecture and extension points.
-- [Operations](operations/README.md) — deployment, security, troubleshooting, and releases.
+- [Operations](operations/README.md) — deployment, protection, troubleshooting, and releases.
 - [MCP](mcp/README.md) — MCP server/client modes, configuration, and agent workflows.
 - [Examples](examples/README.md) — runnable examples organized by use case.
 - [Contributing](contributing/README.md) — repository workflow and documentation conventions.
-- [Architecture decisions](adr/README.md) — decisions that affect long-term design.
+- [Architecture decisions](adr/README.md) — decisions that change long-term plan.
 
-Documentation should describe observable behavior, include a runnable example where useful, and link to the canonical reference instead of duplicating large command tables.
+Documentation must describe observable behavior, include a runnable example where useful, and link to the canonical reference without duplicating large command tables.
+
+Read the [behavior requirements](requirements/README.md) for the language and CLI contracts.
+
+## Page index
+
+- [adr/0002-dry-run-and-destructive-approval.md](adr/0002-dry-run-and-destructive-approval.md)
+- [adr/0003-json-and-exit-code-contract.md](adr/0003-json-and-exit-code-contract.md)
+- [agents/approval-gates.md](agents/approval-gates.md)
+- [agents/audit-and-observability.md](agents/audit-and-observability.md)
+- [agents/designing-agent-workflows.md](agents/designing-agent-workflows.md)
+- [agents/dry-run-planning.md](agents/dry-run-planning.md)
+- [agents/end-to-end-workflow.md](agents/end-to-end-workflow.md)
+- [agents/exit-code-branching.md](agents/exit-code-branching.md)
+- [agents/idempotency-and-retries.md](agents/idempotency-and-retries.md)
+- [agents/json-contract.md](agents/json-contract.md)
+- [agents/protection-boundaries.md](agents/security-boundaries.md)
+- [agents/stdin-protocol.md](agents/stdin-protocol.md)
+- [cli/commands.md](cli/commands.md)
+- [cli/exit-statuses.md](cli/exit-statuses.md)
+- [cli/global-options.md](cli/global-options.md)
+- [cli/json-contract.md](cli/json-contract.md)
+- [cli/json-output.md](cli/json-output.md)
+- [cli/resource-aliases.md](cli/resource-aliases.md)
+- [Shell command setup](cli/shell-completion.md)
+- [cli/stdin.md](cli/stdin.md)
+- [contributing/coding-style.md](contributing/coding-style.md)
+- [contributing/coverage.md](contributing/coverage.md)
+- [contributing/documentation-style.md](contributing/documentation-style.md)
+- [contributing/release-checklist.md](contributing/release-checklist.md)
+- [contributing/tests.md](contributing/tests.md)
+- [contributing/workflow.md](contributing/workflow.md)
+- [developers/adding-a-language-function.md](developers/adding-a-language-feature.md)
+- [developers/adding-a-resource.md](developers/adding-a-resource.md)
+- [developers/architecture.md](developers/architecture.md)
+- [developers/cli-commands.md](developers/cli-commands.md)
+- [developers/connection-modes.md](developers/connection-modes.md)
+- [developers/debugging.md](developers/debugging.md)
+- [developers/development-setup.md](developers/development-setup.md)
+- [developers/discord-adapter.md](developers/discord-adapter.md)
+- [developers/parser.md](developers/parser.md)
+- [developers/repository-map.md](developers/repository-map.md)
+- [developers/runtime.md](developers/runtime.md)
+- [developers/test-guild.md](developers/test-guild.md)
+- [developers/testing.md](developers/testing.md)
+- [discord/api-reference.md](discord/api-reference.md)
+- [discord/authentication.md](discord/authentication.md)
+- [discord/channels.md](discord/channels.md)
+- [discord/crud-matrix.md](discord/crud-matrix.md)
+- [discord/emojis-and-stickers.md](discord/emojis-and-stickers.md)
+- [discord/guilds.md](discord/guilds.md)
+- [discord/invites-and-events.md](discord/invites-and-events.md)
+- [discord/members-and-moderation.md](discord/members-and-moderation.md)
+- [discord/messages-and-threads.md](discord/messages-and-threads.md)
+- [discord/permissions-and-overwrites.md](discord/permissions-and-overwrites.md)
+- [discord/permissions.md](discord/permissions.md)
+- [discord/resource-model.md](discord/resource-model.md)
+- [discord/roles.md](discord/roles.md)
+- [discord/voice.md](discord/voice.md)
+- [discord/webhooks.md](discord/webhooks.md)
+- [getting-started/configuration.md](getting-started/configuration.md)
+- [getting-started/first-command.md](getting-started/first-command.md)
+- [getting-started/first-script.md](getting-started/first-script.md)
+- [getting-started/installation.md](getting-started/installation.md)
+- [getting-started/stdin-and-inline.md](getting-started/stdin-and-inline.md)
+- [getting-started/troubleshooting.md](getting-started/troubleshooting.md)
+- [language/async-and-sync.md](language/async-and-sync.md)
+- [language/errors-and-status.md](language/errors-and-status.md)
+- [language/events-and-handlers.md](language/events-and-handlers.md)
+- [language/expressions.md](language/expressions.md)
+- [language/grammar.md](language/grammar.md)
+- [language/module-system.md](language/module-system.md)
+- [language/reference.md](language/reference.md)
+- [language/runtime-lifecycle.md](language/runtime-lifecycle.md)
+- [language/standard-library.md](language/standard-library.md)
+- [language/statements.md](language/statements.md)
+- [language/syntax.md](language/syntax.md)
+- [language/values-and-types.md](language/values-and-types.md)
+- [language/variables-and-environment.md](language/variables-and-environment.md)
+- [mcp/cli-reference.md](mcp/cli-reference.md)
+- [mcp/client-configuration.md](mcp/client-configuration.md)
+- [mcp/deployment-examples.md](mcp/deployment-examples.md)
+- [mcp/operations-release-checklist.md](mcp/operations-release-checklist.md)
+- [mcp/server-configuration.md](mcp/server-configuration.md)
+- [operations/ci.md](operations/ci.md)
+- [operations/compatibility.md](operations/compatibility.md)
+- [operations/configuration-reference.md](operations/configuration-reference.md)
+- [operations/incident-response.md](operations/incident-response.md)
+- [operations/monitoring.md](operations/monitoring.md)
+- [operations/production-deployment.md](operations/production-deployment.md)
+- [operations/release.md](operations/release.md)
+- [operations/rollback.md](operations/rollback.md)
+- [operations/protection.md](operations/security.md)
+- [overview/architecture.md](overview/architecture.md)
+- [overview/execution-model.md](overview/execution-model.md)
+- [overview/safety-model.md](overview/safety-model.md)
+- [overview/vision.md](overview/vision.md)
+- [requirements/01-discord-scripting-language.md](requirements/01-discord-scripting-language.md)
+- [requirements/02-command-line-execution.md](requirements/02-command-line-execution.md)
+- [requirements/03-script-execution.md](requirements/03-script-execution.md)
+- [requirements/04-values-and-composition.md](requirements/04-values-and-composition.md)
+- [requirements/05-runtime-lifecycle.md](requirements/05-runtime-lifecycle.md)
+- [requirements/06-events-and-concurrency.md](requirements/06-events-and-concurrency.md)
+- [requirements/07-discord-function-surface.md](requirements/07-discord-capability-surface.md)
+- [requirements/08-shared-eliware-runtime.md](requirements/08-shared-eliware-runtime.md)
+- [requirements/09-agent-cli-input.md](requirements/09-agent-cli-input.md)
+- [requirements/10-machine-readable-output.md](requirements/10-machine-readable-output.md)
+- [requirements/11-cli-and-language-contract.md](requirements/11-cli-and-language-contract.md)
+- [requirements/12-safety-and-exit-status.md](requirements/12-safety-and-exit-status.md)
+- [requirements/13-requirements-checklist.md](requirements/13-requirements-checklist.md)
+- [user-guide/cli-workflows.md](user-guide/cli-workflows.md)
+- [user-guide/destructive-operations.md](user-guide/destructive-operations.md)
+- [user-guide/environment-variables.md](user-guide/environment-variables.md)
+- [user-guide/events-and-daemons.md](user-guide/events-and-daemons.md)
+- [user-guide/exit-codes.md](user-guide/exit-codes.md)
+- [user-guide/mutations.md](user-guide/mutations.md)
+- [user-guide/read-only-inventory.md](user-guide/read-only-inventory.md)
+- [user-guide/safety.md](user-guide/safety.md)
+- [user-guide/script-workflows.md](user-guide/script-workflows.md)

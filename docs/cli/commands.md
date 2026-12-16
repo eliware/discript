@@ -1,6 +1,6 @@
 # CLI command reference
 
-The canonical command list is available at runtime with `discript commands list --json`. Unless stated otherwise, use `--json` for automation and `--pretty` for human output. IDs are strings. Mutating commands support `--dry-run`; guarded and destructive commands require `--yes` or `-y` to apply.
+The canonical command list is available at runtime with `discript commands list --json`. Unless stated if not, use `--json` for automation and `--pretty` for human output. IDs are strings. Mutating commands support `--dry-run`. Guarded and destructive commands require `--yes` or `-y` to apply.
 
 ## Global forms
 
@@ -11,7 +11,7 @@ discript -e '<source>' [options]
 cat script.ds | discript [options]
 ```
 
-Direct commands connect, execute once, emit a result, and shut down. See [global options](global-options.md) for shared flags.
+Direct commands connect, execute once, write a result, and stop. See [global options](global-options.md) for shared flags.
 
 ## Identity and guilds
 
@@ -21,7 +21,7 @@ discript guilds list
 discript guilds get --guild <guild-id>
 ```
 
-Guild creation and deletion are not supported because they are not appropriate bot operations.
+Guild creation and deletion are not supported because they are not applicable bot operations.
 
 ## Members, roles, and moderation
 
@@ -40,7 +40,7 @@ discript moderation kick --guild <guild-id> --user <user-id> --yes
 discript moderation timeout --guild <guild-id> --user <user-id> --duration <milliseconds> --yes
 ```
 
-Member “deletion” is represented by kick or ban. Managed roles and the everyone role cannot be treated as ordinary deletable roles.
+Member “deletion” is represented by kick or ban. Managed roles and the everyone role cannot be considered as ordinary deletable roles.
 
 ## Channels and voice
 
@@ -59,7 +59,7 @@ discript voice join --channel <voice-channel-id> --yes
 discript voice leave --guild <guild-id> --yes
 ```
 
-`--category`/`--parent` assigns a parent category; `--uncategorized` removes it. Voice-user controls are:
+The --category and --parent options set a parent category. The --uncategorized option removes the parent. Voice-user controls are:
 
 ```sh
 discript voice-users status --guild <guild-id> --user <user-id>
@@ -90,7 +90,7 @@ discript threads delete --channel <channel-id> --thread <thread-id> --yes
 discript threads archive --channel <channel-id> --thread <thread-id> --yes
 ```
 
-Message deletion and bulk deletion are destructive. Thread creation, archiving, and deletion are guarded mutations.
+Message deletion and bulk deletion are destructive. `thread` creation, archiving, and deletion are guarded mutations.
 
 ## Permissions and webhooks
 
@@ -130,9 +130,9 @@ discript stickers delete --guild <guild-id> --sticker <sticker-id> --yes
 
 Emoji creation requires `--name` and `--file`. Sticker creation requires `--name`, `--file`, and `--tags`.
 
-## Aliases and completion
+## Aliases and `shell completion`
 
-Resource aliases include `guild`, `member`, `role`, `chan`/`channel`, `msg`/`message`, `event`, `invite`, and `emoji`. Full names are preferred in durable automation. Generate completion with `discript completion bash`, `discript completion zsh`, or `discript completion fish`.
+Resource aliases include `guild`, `member`, `role`, `chan`/`channel`, `msg`/`message`, `event`, `invite`, and `emoji`. Full names are preferred in durable automation. Create `shell completion` with `discript completion bash`, `discript completion zsh`, or `discript completion fish`.
 
 ## Safety example
 
