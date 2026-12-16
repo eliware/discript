@@ -17,6 +17,7 @@ if (process.env.DISCRIPT_TEST_MODE !== "1")
 
 import { log, registerHandlers, registerSignals } from "@eliware/common";
 import parseArgs from "./args.mjs";
+import commandOptions from "./args/command-options.mjs";
 import { VERSION } from "./help.mjs";
 import helpText from "./help.mjs";
 import readSource from "./input.mjs";
@@ -47,6 +48,7 @@ export default async function run(argv = [], dependencies = {}) {
     const runRemoteDiscript = (await import("./mcp/client/run-remote-discript.mjs")).default;
     const result = await runRemoteDiscript(config, {
       ...(input.kind === "source" ? { source: input.source } : { command: input.command }),
+      ...(input.kind === "command" ? { commandOptions: commandOptions(options) } : {}),
       dryRun: options.dry_run === true,
       force: options.yes === true,
       timeout: options.timeout,

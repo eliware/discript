@@ -10,7 +10,7 @@ export default function createSafety({ client, dryRun, yes, capabilities = null 
   const requireApproval = (action, operationOptions = {}) => {
     if (dryRun || operationOptions.dryRun === true) return;
     requireCapability(
-      /delete|delet|ban|kick|remove|leave|bulk/i.test(action) &&
+      /delet|ban|kick|remov|leav|bulk|disconnect|tim(?:e|ing) out/i.test(action) &&
         (operationOptions.force === true || yes === true)
         ? "discord:admin"
         : "discord:write",

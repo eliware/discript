@@ -8,6 +8,17 @@ function safety(options = {}) {
 
 describe("mutation safety matrix", () => {
   test.each([
+    "Timing out a member",
+    "Removing a role",
+    "Leaving a voice channel",
+    "Disconnecting a member",
+  ])("%s requires administrator access", (action) => {
+    const requireApproval = safety({ capabilities: new Set(["discord:write"]) }).requireApproval;
+    expect(() => requireApproval(action, { force: true })).toThrow(
+      expect.objectContaining({ code: "CAPABILITY_REQUIRED" }),
+    );
+  });
+  test.each([
     ["default", {}, "Creating a channel"],
     ["script operation", {}, "Deleting a message"],
   ])("%s rejects an unapproved mutation", (_label, options, action) => {

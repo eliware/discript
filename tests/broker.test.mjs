@@ -92,7 +92,9 @@ test("handles broker startup failures and close callbacks", async () => {
   jest.resetModules();
   const runtime = { client: {}, shutdown: jest.fn(async () => {}) };
   const limits = jest.fn(async () => ({ remaining: 1 }));
-  const unlink = jest.fn(async () => {});
+  const lstat = jest.fn(async () => {
+    throw Object.assign(new Error("missing"), { code: "ENOENT" });
+  });
   const server = new EventEmitter();
   let listenError;
   server.listen = (_endpoint, callback) => {
@@ -101,7 +103,7 @@ test("handles broker startup failures and close callbacks", async () => {
   };
   server.close = (callback) => callback();
   jest.unstable_mockModule("node:net", () => ({ default: { createServer: () => server } }));
-  jest.unstable_mockModule("node:fs/promises", () => ({ unlink }));
+  jest.unstable_mockModule("node:fs/promises", () => ({ lstat, unlink: jest.fn() }));
   jest.unstable_mockModule("../src/runtime.mjs", () => ({ default: async () => runtime }));
   jest.unstable_mockModule("../src/gateway/limits.mjs", () => ({ default: limits }));
   jest.unstable_mockModule("../src/broker/broker/endpoint-is-active.mjs", () => ({
@@ -123,13 +125,20 @@ test("handles broker startup failures and close callbacks", async () => {
       start({ token: "test", endpoint: "test-endpoint", enforceSessionLimit: false }),
     ).rejects.toMatchObject({ code: code === "EPIPE" ? "BROKER_ALREADY_RUNNING" : code });
   }
-  unlink.mockRejectedValueOnce(Object.assign(new Error("denied"), { code: "EACCES" }));
+  lstat.mockRejectedValueOnce(Object.assign(new Error("denied"), { code: "EACCES" }));
   await expect(
     start({ token: "test", endpoint: "test-endpoint", enforceSessionLimit: false }),
   ).rejects.toMatchObject({ code: "EACCES" });
   listenError = undefined;
   const defaults = await start();
   await defaults.close();
+  const failing = await start();
+  const failure = new Error("callback failed");
+  failing.setOnClose(async () => {
+    throw failure;
+  });
+  await expect(failing.close()).rejects.toBe(failure);
+  expect(runtime.shutdown).toHaveBeenCalled();
 });
 
 test("uses default endpoint and platform parameters", () => {

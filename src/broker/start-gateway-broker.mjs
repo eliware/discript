@@ -1,5 +1,5 @@
 import net from "node:net";
-import { unlink } from "node:fs/promises";
+import removeStaleEndpoint from "./broker/remove-stale-endpoint.mjs";
 import createDiscordRuntime from "../runtime.mjs";
 import getGatewaySessionLimits from "../gateway/limits.mjs";
 import shouldWaitForGatewayStart from "../gateway/limits/should-wait-for-gateway-start.mjs";
@@ -7,6 +7,7 @@ import brokerEndpoint from "../broker.mjs";
 import brokerAlreadyRunningError from "./broker/already-running-error.mjs";
 import brokerEndpointIsActive from "./broker/endpoint-is-active.mjs";
 import handleBrokerRequest from "./handle-broker-request.mjs";
+import runCleanups from "../cleanup.mjs";
 
 export default async function startGatewayBroker({
   token,
@@ -45,10 +46,8 @@ export default async function startGatewayBroker({
       }
     });
   });
-  await unlink(endpoint).catch((error) => {
-    if (error.code !== "ENOENT") throw error;
-  });
   try {
+    await removeStaleEndpoint(endpoint);
     await new Promise((resolve, reject) => {
       server.once("error", reject);
       server.listen(endpoint, resolve);
@@ -63,10 +62,11 @@ export default async function startGatewayBroker({
   closeBroker = async () => {
     if (closePromise) return closePromise;
     closePromise = (async () => {
-      await onCloseHandler?.();
-      await runtime.shutdown();
-      await new Promise((resolve) => server.close(resolve));
-      await unlink(endpoint).catch(() => undefined);
+      await runCleanups([
+        () => onCloseHandler?.(),
+        () => runtime.shutdown(),
+        () => new Promise((resolve) => server.close(resolve)),
+      ]);
     })();
     return closePromise;
   };

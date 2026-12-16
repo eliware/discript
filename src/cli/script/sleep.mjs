@@ -1,6 +1,5 @@
 export default function sleepWithSignal(delay, signal) {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(resolve, Number(delay));
     const cancel = () => {
       clearTimeout(timer);
       reject(
@@ -10,6 +9,11 @@ export default function sleepWithSignal(delay, signal) {
         }),
       );
     };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", cancel);
+      resolve();
+    }, Number(delay));
+    if (signal?.aborted) return cancel();
     signal?.addEventListener("abort", cancel, { once: true });
   });
 }

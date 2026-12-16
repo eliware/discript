@@ -11,8 +11,8 @@ export default async function brokerEndpointIsActive(endpoint, timeout = 250) {
       socket.destroy();
       resolve(active);
     };
-    const timer = setTimeout(() => finish(false), timeout);
+    const timer = setTimeout(() => finish(true), timeout);
     socket.once("connect", () => finish(true));
-    socket.once("error", () => finish(false));
+    socket.once("error", (error) => finish(!["ENOENT", "ECONNREFUSED"].includes(error.code)));
   });
 }

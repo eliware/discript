@@ -10,6 +10,7 @@ export default async function runRemoteDiscript(
   {
     source,
     command,
+    commandOptions,
     dryRun = false,
     force = false,
     timeout,
@@ -25,6 +26,7 @@ export default async function runRemoteDiscript(
         name: "run_discript",
         arguments: {
           ...(source !== undefined ? { source } : { command }),
+          ...(source === undefined && commandOptions ? { commandOptions } : {}),
           dryRun,
           force,
           ...(timeout !== undefined ? { timeout } : {}),

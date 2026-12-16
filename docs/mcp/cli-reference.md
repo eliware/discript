@@ -43,6 +43,9 @@ printf 'guilds = guilds list\nprint(guilds)\n' | discript mcp-client run --json
 
 Preview mutations with `--dry-run`. Authorize destructive operations only with `-y`/`--yes`. Remote results preserve `ok`, `requestId`, `exitCode`, warnings, diagnostics, and structured error codes.
 
+Direct commands also accept their usual options. For example, use `discript mcp-client run messages send --channel <id> --content <text>`.
+Programmatic callers can supply these values in the `commandOptions` object.
+
 ## Function calls
 
 Use `call`, `read-resource`, and `get-prompt` for lower-level MCP access:

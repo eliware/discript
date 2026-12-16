@@ -27,11 +27,29 @@ test("executes remote scripts and closes the connection on discovery errors", as
     arguments: { source: "42", dryRun: true, force: true, rest: true, timeout: 1000 },
   });
   await subject({}, { command: ["guilds", "list"], clientFactory });
+  await subject(
+    {},
+    {
+      command: ["messages", "send"],
+      commandOptions: { channel: "1", content: "hello" },
+      clientFactory,
+    },
+  );
+  expect(client.callTool).toHaveBeenLastCalledWith({
+    name: "run_discript",
+    arguments: {
+      command: ["messages", "send"],
+      commandOptions: { channel: "1", content: "hello" },
+      dryRun: false,
+      force: false,
+      rest: false,
+    },
+  });
   client.listTools.mockResolvedValueOnce({ tools: [] });
   await expect(subject({}, { clientFactory })).rejects.toMatchObject({
     code: "REMOTE_TOOL_UNAVAILABLE",
   });
-  expect(client.close).toHaveBeenCalledTimes(3);
+  expect(client.close).toHaveBeenCalledTimes(4);
 });
 
 test("uses the default client factory and options", async () => {

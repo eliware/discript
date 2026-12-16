@@ -7,6 +7,7 @@ import validateTimeout from "../../../cli/lifecycle/validate-timeout.mjs";
 import createRequestId from "../../../execution/result.mjs";
 import executionFailure from "../../../execution/result/execution/failure.mjs";
 import executionSuccess from "../../../execution/result/execution/success.mjs";
+import filterCommandOptions from "../../../args/command-options.mjs";
 
 const inputSchema = {
   source: z.string().min(1).optional().describe("Discript source to evaluate."),
@@ -15,6 +16,10 @@ const inputSchema = {
     .min(1)
     .optional()
     .describe('Direct Discript command tokens, for example ["guilds", "list"].'),
+  commandOptions: z
+    .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
+    .optional()
+    .describe("Options for a direct command, such as channel and content."),
   dryRun: z.boolean().optional().describe("Preview without applying mutations."),
   force: z.boolean().optional().describe("Approve destructive operations."),
   keepAlive: z
@@ -42,7 +47,16 @@ export default function registerRunDiscript({ mcpServer }) {
       inputSchema,
     },
     async (
-      { source, command, dryRun = false, force = false, keepAlive = false, timeout, rest },
+      {
+        source,
+        command,
+        commandOptions,
+        dryRun = false,
+        force = false,
+        keepAlive = false,
+        timeout,
+        rest,
+      },
       extra = {},
     ) => {
       if ((source === undefined) === (command === undefined)) {
@@ -66,6 +80,7 @@ export default function registerRunDiscript({ mcpServer }) {
       // the camelCase API option when constructing the Discord facade.
       const effectiveRest = source === undefined ? rest !== false : rest === true;
       const options = {
+        ...filterCommandOptions(commandOptions),
         dry_run: dryRun,
         dryRun,
         yes: force,

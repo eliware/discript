@@ -1,6 +1,17 @@
 import { expect, jest, test } from "@jest/globals";
 import "../../../test-fixtures/setup-env.mjs";
 import sleepWithSignal from "../../../src/cli/script/sleep.mjs";
+import { getEventListeners } from "node:events";
+
+test("releases abort listeners after a sleep and rejects an aborted signal", async () => {
+  const controller = new AbortController();
+  await sleepWithSignal(1, controller.signal);
+  expect(getEventListeners(controller.signal, "abort")).toHaveLength(0);
+  controller.abort();
+  await expect(sleepWithSignal(1, controller.signal)).rejects.toMatchObject({
+    code: "EXECUTION_CANCELLED",
+  });
+});
 
 test("rejects a cancelled sleep", async () => {
   jest.useFakeTimers();

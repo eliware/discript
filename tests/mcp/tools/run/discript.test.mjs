@@ -99,6 +99,19 @@ describe("MCP run_discript tool", () => {
     expect(JSON.stringify(log.info.mock.calls)).not.toContain("DISCORD_TOKEN");
   });
 
+  test("forwards command options without allowing approval overrides", async () => {
+    await registeredTool().handler({
+      command: ["messages", "send"],
+      commandOptions: { channel: "1", content: "hello", yes: true, dry_run: false },
+      dryRun: true,
+    });
+    expect(executeInput).toHaveBeenLastCalledWith(
+      { kind: "command", command: ["messages", "send"] },
+      { channel: "1", content: "hello", dry_run: true, dryRun: true, yes: false, rest: true },
+      { runtime: undefined, signal: expect.any(AbortSignal) },
+    );
+  });
+
   test("passes force approval and preview flags to both execution layers", async () => {
     const tool = registeredTool();
     await tool.handler({ command: ["roles", "delete"], force: true, dryRun: false });

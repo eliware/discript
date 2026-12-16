@@ -29,6 +29,12 @@ test("enforces read, write, and admin scopes for scripts and commands", () => {
   expect(() => subject({ command: ["messages", "list"] }, auth("discord:write"))).not.toThrow();
   expect(() => subject({ command: ["messages", "list"] }, auth("discord:admin"))).not.toThrow();
   expect(() => subject({}, {})).not.toThrow();
+  expect(() => subject({ command: ["voice-users", "mute"] }, auth("discord:read"))).toThrow(
+    "discord:write",
+  );
+  expect(() =>
+    subject({ command: ["moderation", "timeout"], force: true }, auth("discord:write")),
+  ).toThrow("discord:admin");
 });
 
 test("enforces scopes when authentication is attached to request metadata", () => {

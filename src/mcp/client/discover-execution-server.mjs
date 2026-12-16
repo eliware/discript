@@ -10,9 +10,7 @@ export default async function discoverExecutionServer(client, config, timeout) {
   }
   await Promise.all([
     client.getInstructions?.(),
-    client.listResources?.()
-      ? requestWithLimits(client.listResources(), config, timeout)
-      : undefined,
-    client.listPrompts?.() ? requestWithLimits(client.listPrompts(), config, timeout) : undefined,
+    client.listResources ? requestWithLimits(client.listResources(), config, timeout) : undefined,
+    client.listPrompts ? requestWithLimits(client.listPrompts(), config, timeout) : undefined,
   ]);
 }

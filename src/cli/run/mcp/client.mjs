@@ -1,3 +1,5 @@
+import commandOptions from "../../../args/command-options.mjs";
+
 export default function createRunMcpClientHandler({ readSource, loadConfig, writeResult }) {
   return async function runMcpClient(action = "inspect", options, stdout, positionals = [], stdin) {
     const callMcpClient = (await import("../../../mcp/client/call-mcp-client.mjs")).default;
@@ -16,6 +18,7 @@ export default function createRunMcpClientHandler({ readSource, loadConfig, writ
       const input = await readSource(positionals, options, stdin);
       result = await runRemoteDiscript(loadConfig(), {
         ...(input.kind === "source" ? { source: input.source } : { command: input.command }),
+        ...(input.kind === "command" ? { commandOptions: commandOptions(options) } : {}),
         dryRun: options.dry_run === true,
         force: options.yes === true,
         timeout: options.timeout,

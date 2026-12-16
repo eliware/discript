@@ -29,25 +29,18 @@ function hasScope(scopes, scope) {
 
 function commandScope(command = [], { dryRun, force }) {
   const action = String(command[1] || "").toLowerCase();
-  const destructive = ["delete", "remove", "kick", "ban", "unban", "bulk-delete", "leave"].includes(
-    action,
-  );
-  const mutating = [
-    "create",
-    "update",
-    "set",
-    "add",
-    "send",
-    "edit",
-    "react",
-    "pin",
-    "unpin",
-    "join",
-    "move",
-    "archive",
+  const destructive = [
+    "delete",
+    "remove",
+    "kick",
+    "ban",
+    "unban",
+    "bulk-delete",
+    "leave",
     "timeout",
+    "disconnect",
   ].includes(action);
   if (force && destructive) return "discord:admin";
-  if (dryRun || (!mutating && !destructive)) return "discord:read";
+  if (dryRun || !action || ["get", "list", "status"].includes(action)) return "discord:read";
   return "discord:write";
 }

@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 import { parse } from "../parser.mjs";
 import evaluate from "../evaluator.mjs";
 import createDiscordRest from "../rest.mjs";
+import runCleanups from "../cleanup.mjs";
 export default async function executeInput(input, options, dependencies, onRuntime = () => {}) {
   if (input.kind === "command") return executeDirectCommand(input.command, options, dependencies);
   if (options.dry_run) return { dryRun: true, source: input.source };
@@ -60,12 +61,19 @@ export default async function executeInput(input, options, dependencies, onRunti
     if (state.handlerCount > 0 && keepAlive !== false) await waitForStop(runtime, signal);
     return result;
   } finally {
-    for (let index = deferred.length - 1; index >= 0; index -= 1) await deferred[index]();
-    for (const timer of timers) {
-      clearTimeout(timer);
-      clearInterval(timer);
-    }
-    for (const [eventName, handler] of eventHandlers) runtime.client.off(eventName, handler);
-    if (ownsRuntime) await runtime.shutdown();
+    await runCleanups([
+      ...deferred.reverse(),
+      ...Array.from(timers, (timer) => () => {
+        clearTimeout(timer);
+        clearInterval(timer);
+      }),
+      ...Array.from(
+        eventHandlers,
+        ([eventName, handler]) =>
+          () =>
+            runtime.client.off(eventName, handler),
+      ),
+      ...(ownsRuntime ? [() => runtime.shutdown()] : []),
+    ]);
   }
 }

@@ -2,6 +2,14 @@
 
 ## 19.0.0 — 2026-12-15
 
+### Fixed
+
+- Enforce administrator access for destructive moderation and role removal.
+- Preserve direct command options during remote execution.
+- Release script and broker resources when cleanup callbacks fail.
+- Preserve regular files at broker socket paths.
+- Release sleep listeners and prevent duplicate MCP discovery requests.
+
 ### Changed
 
 - Replace the MCP wrappers with the official SDK and Fastify.
