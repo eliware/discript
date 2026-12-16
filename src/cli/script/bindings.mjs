@@ -1,3 +1,5 @@
+import createEventSubscription from "./subscribe.mjs";
+import sleepWithSignal from "./sleep.mjs";
 import createScriptImporter from "./import-script.mjs";
 import createEnvironment from "../../env.mjs";
 import createLanguageBuiltins from "../../language/builtins.mjs";
@@ -58,24 +60,7 @@ export default function createScriptBindings({
       writeResult(value, options, dependencies.stdout ?? console.log);
       return value;
     },
-    on: (eventName, handler) => {
-      runtime.client.on(eventName, handler);
-      const registration = [eventName, handler];
-      eventHandlers.add(registration);
-      state.handlerCount += 1;
-      let active = true;
-      const cancel = () => {
-        if (!active) return false;
-        active = false;
-        runtime.client.off(eventName, handler);
-        eventHandlers.delete(registration);
-        state.handlerCount -= 1;
-        signal?.removeEventListener("abort", cancel);
-        return true;
-      };
-      signal?.addEventListener("abort", cancel, { once: true });
-      return { event: eventName, registered: true, cancel };
-    },
+    on: createEventSubscription({ runtime, eventHandlers, state, signal }),
     every: (delay, callback) => {
       state.handlerCount += 1;
       return registerTimer(delay, callback, true);
@@ -84,20 +69,7 @@ export default function createScriptBindings({
       state.handlerCount += 1;
       return registerTimer(delay, callback, false);
     },
-    sleep: (delay) =>
-      new Promise((resolve, reject) => {
-        const timer = setTimeout(resolve, Number(delay));
-        const cancel = () => {
-          clearTimeout(timer);
-          reject(
-            Object.assign(new Error("Execution was cancelled."), {
-              code: "EXECUTION_CANCELLED",
-              exitCode: 130,
-            }),
-          );
-        };
-        signal?.addEventListener("abort", cancel, { once: true });
-      }),
+    sleep: (delay) => sleepWithSignal(delay, signal),
     parallel: (...operations) => Promise.all(operations),
     map: async (items, callback) => Promise.all((items ?? []).map((item) => callback(item))),
     reduce: async (items, callback, initial) => {
