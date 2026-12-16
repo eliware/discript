@@ -8,9 +8,4 @@ export default async function discoverExecutionServer(client, config, timeout) {
       exitCode: 1,
     });
   }
-  await Promise.all([
-    client.getInstructions?.(),
-    client.listResources ? requestWithLimits(client.listResources(), config, timeout) : undefined,
-    client.listPrompts ? requestWithLimits(client.listPrompts(), config, timeout) : undefined,
-  ]);
 }
