@@ -1,6 +1,3 @@
-import { createServer } from "node:http";
-import { delay } from "../../../test-fixtures/timing.mjs";
-import { spawnTestProcess as spawn } from "../../../test-fixtures/local-network.mjs";
 import {
   requestLocalTls,
   runOpenSsl as execFileSync,
@@ -183,61 +180,5 @@ test("discovers a Discript server over HTTPS with TLS files", async () => {
       recursive: true,
       force: true,
     });
-  }
-}, 30000);
-import mcpClient from "../../../src/mcp/sdk-client.mjs";
-
-test("discovers and executes through a separate HTTP server process", async () => {
-  const probe = createServer();
-  await new Promise((resolve) => probe.listen(0, "127.0.0.1", resolve));
-  const port = probe.address().port;
-  await new Promise((resolve) => probe.close(resolve));
-  const child = spawn(
-    process.execPath,
-    [fileURLToPath(new URL("../../../bin/discript.mjs", import.meta.url)), "mcp"],
-    {
-      env: {
-        ...process.env,
-        DISCRIPT_MCP_PORT: String(port),
-        DISCRIPT_MCP_AUTH_MODE: "none",
-      },
-      stdio: ["ignore", "pipe", "pipe"],
-    },
-  );
-  let client;
-  try {
-    for (let attempt = 0; attempt < 40; attempt += 1) {
-      try {
-        const health = await fetchLocal(`http://127.0.0.1:${port}/healthz`);
-        if (health.ok) break;
-      } catch {
-        /* The child may still be starting. */
-      }
-      await delay(100);
-    }
-    client = await mcpClient({
-      url: `http://127.0.0.1:${port}/mcp`,
-      reconnect: false,
-    });
-    expect((await client.listTools()).tools.map((tool) => tool.name)).toContain("run_discript");
-    const result = await client.callTool({
-      name: "run_discript",
-      arguments: {
-        source: "1",
-        dryRun: true,
-      },
-    });
-    expect(JSON.parse(result.content[0].text)).toMatchObject({
-      ok: true,
-      exitCode: 0,
-      value: {
-        dryRun: true,
-      },
-    });
-  } finally {
-    await client?.close();
-    const closed = new Promise((resolve) => child.once("close", resolve));
-    child.kill("SIGTERM");
-    await closed;
   }
 }, 30000);

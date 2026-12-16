@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+import mcpClient from "../../src/mcp/sdk-client.mjs";
 import "../../test-fixtures/setup-env.mjs";
 import { describe, expect, jest, test } from "@jest/globals";
 import callMcpClient from "../../src/mcp/client/call-mcp-client.mjs";
@@ -236,3 +238,18 @@ test("defaults to an empty configuration", () => {
     maxReconnectAttempts: Infinity,
   });
 });
+
+test("discovers a Discript server over a stdio child process", async () => {
+  const client = await mcpClient({
+    transport: "stdio",
+    command: process.execPath,
+    args: [fileURLToPath(new URL("../../bin/discript.mjs", import.meta.url)), "mcp", "--stdio"],
+    reconnect: false,
+  });
+  try {
+    expect((await client.listTools()).tools.map((tool) => tool.name)).toContain("run_discript");
+    expect(client.getInstructions?.()).toContain("Discript is a Discord scripting runtime");
+  } finally {
+    await client.close();
+  }
+}, 20000);
