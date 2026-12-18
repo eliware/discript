@@ -2,7 +2,7 @@ import loadConfig from "../config/load-config.mjs";
 import brokerRequest from "../broker/broker/request.mjs";
 import writeResult from "../output.mjs";
 
-export default async function runBrokerCommand(command, options, stdout) {
+export default async function runBrokerOutput(input, options, stdout, method = "command") {
   const config = loadConfig();
   const token = config.token;
   if (!token && !config.socketPath)
@@ -13,8 +13,8 @@ export default async function runBrokerCommand(command, options, stdout) {
   const result = await brokerRequest({
     token,
     endpoint: config.socketPath ?? undefined,
-    method: "command",
-    command,
+    method,
+    ...(method === "script" ? { source: input } : { command: input }),
     options,
   });
   if (!result.ok)
@@ -25,5 +25,3 @@ export default async function runBrokerCommand(command, options, stdout) {
   if (result.value !== undefined) writeResult(result.value, options, stdout);
   return result.value;
 }
-
-export { default as runBrokerScript } from "./broker-output/run-broker-script.mjs";

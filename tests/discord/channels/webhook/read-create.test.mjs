@@ -1,5 +1,6 @@
-import subject from "../../../../src/discord/channels/webhook/read-create.mjs";
+import "../../../../test-fixtures/setup-env.mjs";
 import { expect, test } from "@jest/globals";
+import subject from "../../../../src/discord/channels/webhook/read-create.mjs";
 
 test("exports the module entry point", () => {
   expect(subject).toEqual(expect.any(Function));

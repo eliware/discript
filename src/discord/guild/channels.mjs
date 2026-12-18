@@ -1,9 +1,9 @@
 import createListMethodsGroup3Part1 from "./channels/channel/list-create.mjs";
 import createGetGroup3Part2 from "./channels/channel/access.mjs";
-import createListMethodsGroup2Part1 from "./channels/thread/read-update.mjs";
-import createDeleteGroup2Part2 from "./channels/thread/delete.mjs";
-import createListMethodsGroup1Part1 from "./channels/webhook/read-create.mjs";
-import createUpdateMethodsGroup1Part2 from "./channels/webhook/update-delete.mjs";
+import createListMethodsGroup2Part1 from "../channels/thread/read-update.mjs";
+import createDeleteGroup2Part2 from "../channels/thread/delete.mjs";
+import createListMethodsGroup1Part1 from "../channels/webhook/read-create.mjs";
+import createUpdateMethodsGroup1Part2 from "../channels/webhook/update-delete.mjs";
 export default function createGuildChannelsApi({
   guild,
   client,

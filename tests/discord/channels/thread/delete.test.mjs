@@ -1,6 +1,6 @@
-import { jest } from "@jest/globals";
+import "../../../../test-fixtures/setup-env.mjs";
+import { expect, jest, test } from "@jest/globals";
 import subject from "../../../../src/discord/channels/thread/delete.mjs";
-import { expect, test } from "@jest/globals";
 
 test("exports the module entry point", () => {
   expect(subject).toEqual(expect.any(Function));
