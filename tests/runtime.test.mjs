@@ -1,6 +1,5 @@
 import { jest } from "@jest/globals";
 import "../test-fixtures/setup-env.mjs";
-import "../test-fixtures/setup-env.mjs";
 import { EventEmitter as EventEmitterLegacySuite } from "node:events";
 import {
   describe as describeLegacySuite,
@@ -60,49 +59,51 @@ import loadConfigLive from "../src/config/load-config.mjs";
 import requireTestGuildLive from "../src/config/require-test-guild.mjs";
 const liveLive = process.env.DISCRIPT_LIVE === "1";
 
-describeLive("live Discord previews", () => {
-  (liveLive ? testLive : testLive.skip)(
-    "validates role, message, and scheduled-event previews without mutation",
-    async () => {
-      const config = loadConfigLive();
-      const runtime = await createDiscordRuntimeLive({
-        token: config.token,
-      });
-      try {
-        const api = createDiscordApiLive(runtime.client, {
-          dryRun: true,
+if (liveLive) {
+  describeLive("live Discord previews", () => {
+    testLive(
+      "validates role, message, and scheduled-event previews without mutation",
+      async () => {
+        const config = loadConfigLive();
+        const runtime = await createDiscordRuntimeLive({
+          token: config.token,
         });
-        const guild = api.guilds.get(requireTestGuildLive(config));
-        await expectLive(guild.roles.create("discript-validation-role")).resolves.toMatchObject({
-          dryRun: true,
-          guildId: config.testGuild,
-        });
-        const textChannel = [...runtime.client.channels.cache.values()].find(
-          (channel) => channel.guild?.id === config.testGuild && channel.type === 0,
-        );
-        expectLive(textChannel).toBeTruthy();
-        await expectLive(
-          api.channels.get(textChannel.id).send("discript-validation-message"),
-        ).resolves.toMatchObject({
-          dryRun: true,
-          channelId: textChannel.id,
-        });
-        await expectLive(
-          guild.scheduledEvents.create({
-            name: "discript-validation-event",
-            scheduledStartTime: "2030-01-01T00:00:00Z",
-            entityType: 3,
-          }),
-        ).resolves.toMatchObject({
-          dryRun: true,
-        });
-      } finally {
-        await runtime.shutdown();
-      }
-    },
-    30000,
-  );
-});
+        try {
+          const api = createDiscordApiLive(runtime.client, {
+            dryRun: true,
+          });
+          const guild = api.guilds.get(requireTestGuildLive(config));
+          await expectLive(guild.roles.create("discript-validation-role")).resolves.toMatchObject({
+            dryRun: true,
+            guildId: config.testGuild,
+          });
+          const textChannel = [...runtime.client.channels.cache.values()].find(
+            (channel) => channel.guild?.id === config.testGuild && channel.type === 0,
+          );
+          expectLive(textChannel).toBeTruthy();
+          await expectLive(
+            api.channels.get(textChannel.id).send("discript-validation-message"),
+          ).resolves.toMatchObject({
+            dryRun: true,
+            channelId: textChannel.id,
+          });
+          await expectLive(
+            guild.scheduledEvents.create({
+              name: "discript-validation-event",
+              scheduledStartTime: "2030-01-01T00:00:00Z",
+              entityType: 3,
+            }),
+          ).resolves.toMatchObject({
+            dryRun: true,
+          });
+        } finally {
+          await runtime.shutdown();
+        }
+      },
+      30000,
+    );
+  });
+}
 
 test("creates clients with configured intents and releases owned runtimes", async () => {
   jest.resetModules();
