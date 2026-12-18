@@ -29,7 +29,12 @@ export default async function executeInput(input, options, dependencies, onRunti
         code: "EXECUTION_CANCELLED",
         exitCode: 130,
       });
-    const state = { handlerCount: 0 };
+    let rejectHandler;
+    const handlerFailure = new Promise((_, reject) => {
+      rejectHandler = reject;
+    });
+    void handlerFailure.catch(() => {});
+    const state = { handlerCount: 0, onError: rejectHandler };
     const registerTimer = createTimerRegistration({ timers, state, signal });
     const baseDir =
       input.origin && !["eval", "stdin"].includes(input.origin)
@@ -39,26 +44,30 @@ export default async function executeInput(input, options, dependencies, onRunti
       options.rest === true
         ? createDiscordRest({ token: dependencies.token, rest: dependencies.rest })
         : null;
-    const result = await evaluate(
-      parse(input.source),
-      createScriptBindings({
-        input,
-        runtime,
-        options,
-        rest,
-        dependencies,
-        deferred,
-        eventHandlers,
-        state,
-        signal,
-        registerTimer,
-        baseDir,
-        moduleCache,
-      }),
-      { baseDir },
-    );
+    const result = await Promise.race([
+      handlerFailure,
+      evaluate(
+        parse(input.source),
+        createScriptBindings({
+          input,
+          runtime,
+          options,
+          rest,
+          dependencies,
+          deferred,
+          eventHandlers,
+          state,
+          signal,
+          registerTimer,
+          baseDir,
+          moduleCache,
+        }),
+        { baseDir },
+      ),
+    ]);
     const keepAlive = options.keep_alive ?? options.keepAlive;
-    if (state.handlerCount > 0 && keepAlive !== false) await waitForStop(runtime, signal);
+    if (state.handlerCount > 0 && keepAlive !== false)
+      await Promise.race([handlerFailure, waitForStop(runtime, signal)]);
     return result;
   } finally {
     await runCleanups([

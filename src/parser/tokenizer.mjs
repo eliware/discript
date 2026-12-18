@@ -6,16 +6,26 @@ const TOKEN_RE =
 export default function tokenize(source) {
   const tokens = [];
   let index = 0;
+  let line = 1;
+  let column = 1;
   while (index < source.length) {
     TOKEN_RE.lastIndex = index;
     const match = TOKEN_RE.exec(source);
     if (!match)
-      throw syntaxError(
-        `Unexpected input near: ${source.slice(index, index + 20)}`,
-        locationAt(source, index),
-      );
+      throw syntaxError(`Unexpected input near: ${source.slice(index, index + 20)}`, {
+        line,
+        column,
+        offset: index,
+      });
     const start = index;
+    const location = { line, column, offset: start };
     index = TOKEN_RE.lastIndex;
+    for (let offset = start; offset < index; offset += 1) {
+      if (source[offset] === "\n") {
+        line += 1;
+        column = 1;
+      } else column += 1;
+    }
     if (
       match[0].trim() === "" ||
       match[0].startsWith("//") ||
@@ -23,7 +33,7 @@ export default function tokenize(source) {
       match[0].startsWith("/*")
     )
       continue;
-    const token = { location: { ...locationAt(source, start), endOffset: index } };
+    const token = { location: { ...location, endOffset: index } };
     if (match[1]) tokens.push({ type: "string", value: decodeString(match[1]), ...token });
     else if (match[2]) tokens.push({ type: "number", value: Number(match[2]), ...token });
     else if (match[3]) tokens.push({ type: "identifier", value: match[3], ...token });
@@ -31,13 +41,6 @@ export default function tokenize(source) {
     else tokens.push({ type: match[5], value: match[5], ...token });
   }
   return tokens;
-}
-
-function locationAt(source, offset) {
-  const before = source.slice(0, offset);
-  const line = (before.match(/\n/g) ?? []).length + 1;
-  const lastNewline = before.lastIndexOf("\n");
-  return { line, column: offset - lastNewline, offset };
 }
 
 function decodeString(value) {

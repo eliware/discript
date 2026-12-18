@@ -20,7 +20,7 @@ describe("message command handler", () => {
     ["react", { message: "m", emoji: "👍" }, "react"],
     ["pin", { message: "m" }, "pin"],
     ["unpin", { message: "m" }, "unpin"],
-    ["bulk-delete", { message: "m", messages: "m1,m2" }, "bulkDelete"],
+    ["bulk-delete", { messages: "m1,m2" }, "bulkDelete"],
   ])("%s", (op, options, value) =>
     expect(
       createMessagesHandler({

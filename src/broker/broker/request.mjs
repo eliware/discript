@@ -29,7 +29,17 @@ export default async function brokerRequest({
       if (newline < 0) return;
       clearTimeout(timer);
       socket.end();
-      resolve(JSON.parse(buffer.slice(0, newline)));
+      try {
+        resolve(JSON.parse(buffer.slice(0, newline)));
+      } catch (error) {
+        reject(
+          Object.assign(new Error("Gateway broker returned an invalid response."), {
+            code: "BROKER_INVALID_RESPONSE",
+            exitCode: 1,
+            cause: error,
+          }),
+        );
+      }
     });
     socket.on("error", (error) => {
       clearTimeout(timer);

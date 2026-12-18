@@ -77,6 +77,21 @@ describe("mutation safety matrix", () => {
     );
   });
 
+  test("checks permission state inherited from Discord managers", () => {
+    const members = Object.create({
+      get me() {
+        return undefined;
+      },
+    });
+    expect(() => safety().requirePermission({ members }, "ManageChannels")).toThrow(
+      expect.objectContaining({ code: "MISSING_PERMISSION" }),
+    );
+    const client = { channels: { cache: new Map([["c", { guild: { members } }]]) } };
+    expect(() => createSafety({ client }).requireChannelPermission("c", "SendMessages")).toThrow(
+      expect.objectContaining({ code: "MISSING_PERMISSION" }),
+    );
+  });
+
   test("permission checks accept the required Discord permission", () => {
     const guild = { members: { me: { permissions: { has: jest.fn(() => true) } } } };
     expect(() => safety().requirePermission(guild, "ManageChannels")).not.toThrow();

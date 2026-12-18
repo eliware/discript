@@ -32,6 +32,9 @@ test("handles broker responses, socket errors, and timeouts", async () => {
     socket.emit("data", '{"ok":');
     socket.emit("data", "true}\n");
     await expect(response).resolves.toEqual({ ok: true });
+    const invalid = request({ endpoint: "test", method: "status" });
+    sockets.at(-1).emit("data", "invalid\n");
+    await expect(invalid).rejects.toMatchObject({ code: "BROKER_INVALID_RESPONSE" });
     const failed = request({ endpoint: "test", method: "status" });
     sockets.at(-1).emit("error", new Error("unavailable"));
     await expect(failed).rejects.toMatchObject({ code: "BROKER_UNAVAILABLE" });

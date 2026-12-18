@@ -61,7 +61,8 @@ export default async function executeDirectCommand(input, options = {}, dependen
   if (
     command[0] === "channels" &&
     (command[1] === "list" || command[1] === "get") &&
-    options.rest === true
+    options.rest === true &&
+    !(options.dry_run && options.validate)
   ) {
     const rest = createDiscordRest();
     const api = createRestDiscordApi(rest);
@@ -80,7 +81,7 @@ export default async function executeDirectCommand(input, options = {}, dependen
       });
     return api.channels.get(options.channel);
   }
-  if (options.rest === true) {
+  if (options.rest === true && !(options.dry_run && options.validate)) {
     const rest = createDiscordRest();
     const mutation = await executeRestOperation(command, options, rest);
     if (mutation !== undefined) return mutation;

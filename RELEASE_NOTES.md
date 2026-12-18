@@ -2,6 +2,15 @@
 
 ## 20.1.0 — 2026-12-16
 
+### Fixed
+
+- Keep role reads from updating roles.
+- Accept bulk message deletion without a separate message ID.
+- Return handler and broker response errors to callers.
+- Check inherited Discord permission state.
+- Resolve dry-run targets when callers request validation through HTTP.
+- Calculate token locations without rescanning the source.
+
 ### Changed
 
 - Update the Eliware runtime and validation dependencies to 20.1.0.

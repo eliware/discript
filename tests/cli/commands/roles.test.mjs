@@ -6,12 +6,24 @@ describe("role command handler", () => {
   const roles = {
     list: () => "list",
     create: (x) => ["create", x],
-    get: (id) => ({ update: (x) => ["update", id, x], delete: () => ["delete", id] }),
+    get: (id) => ({
+      id,
+      name: "role",
+      position: 1,
+      managed: false,
+      update: (x) => ["update", id, x],
+      delete: () => ["delete", id],
+    }),
   };
   const member = { addRole: (id) => ["add", id], removeRole: (id) => ["remove", id] };
   const api = { guilds: { get: () => ({ roles, members: { get: () => member } }) } };
   test.each([
     ["list", {}, "list"],
+    [
+      "get",
+      { role: "r", name: "changed", yes: true },
+      { id: "r", name: "role", position: 1, managed: false },
+    ],
     ["create", { name: "r" }, ["create", "r"]],
     ["update", { role: "r", name: "n" }, ["update", "r", { name: "n" }]],
     ["delete", { role: "r" }, ["delete", "r"]],

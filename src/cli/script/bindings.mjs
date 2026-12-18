@@ -22,6 +22,16 @@ export default function createScriptBindings({
   baseDir,
   moduleCache,
 }) {
+  const guard =
+    (callback) =>
+    async (...args) => {
+      try {
+        return await callback(...args);
+      } catch (error) {
+        state.onError?.(error);
+      }
+    };
+  const subscribe = createEventSubscription({ runtime, eventHandlers, state, signal });
   return {
     env: createEnvironment(),
     args: input.args ?? [],
@@ -60,14 +70,14 @@ export default function createScriptBindings({
       writeResult(value, options, dependencies.stdout ?? console.log);
       return value;
     },
-    on: createEventSubscription({ runtime, eventHandlers, state, signal }),
+    on: (event, callback) => subscribe(event, guard(callback)),
     every: (delay, callback) => {
       state.handlerCount += 1;
-      return registerTimer(delay, callback, true);
+      return registerTimer(delay, guard(callback), true);
     },
     after: (delay, callback) => {
       state.handlerCount += 1;
-      return registerTimer(delay, callback, false);
+      return registerTimer(delay, guard(callback), false);
     },
     sleep: (delay) => sleepWithSignal(delay, signal),
     parallel: (...operations) => Promise.all(operations),

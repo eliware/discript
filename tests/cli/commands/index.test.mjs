@@ -56,6 +56,24 @@ jest.unstable_mockModule("../../../src/runtime.mjs", () => ({
   default: async () => ({ client: {}, shutdown }),
 }));
 const { default: executeDirectCommand } = await import("../../../src/cli/commands/index.mjs");
+test("validates dry-run targets when REST is requested", async () => {
+  const runtime = { client: { channels: { cache: new Map() } } };
+  await expect(
+    executeDirectCommand(
+      ["channels", "delete"],
+      { dry_run: true, validate: true, rest: true, channel: "missing" },
+      { runtime },
+    ),
+  ).rejects.toMatchObject({ code: "CHANNEL_NOT_FOUND" });
+  await expect(
+    executeDirectCommand(
+      ["channels", "get"],
+      { dry_run: true, validate: true, rest: true, channel: "missing" },
+      { runtime },
+    ),
+  ).rejects.toMatchObject({ code: "CHANNEL_NOT_FOUND" });
+  expect(request).not.toHaveBeenCalled();
+});
 test("routes REST reads and mutations without starting a gateway", async () => {
   await expect(executeDirectCommand(["guilds", "get"])).rejects.toMatchObject({
     code: "GUILD_REQUIRED",

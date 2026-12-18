@@ -24,7 +24,7 @@ export default function createSafety({ client, dryRun, yes, capabilities = null 
   const requirePermission = (guild, permission) => {
     const botMember = guild?.members?.me;
     if (
-      Object.hasOwn(guild?.members ?? {}, "me") &&
+      "me" in (guild?.members ?? {}) &&
       (!botMember?.permissions?.has || !botMember.permissions.has(permission))
     )
       throw Object.assign(new Error(`Bot lacks ${permission} permission.`), {
@@ -36,7 +36,7 @@ export default function createSafety({ client, dryRun, yes, capabilities = null 
     const channel = client.channels.cache.get(String(channelId));
     const botMember = channel?.guild?.members?.me;
     if (
-      Object.hasOwn(channel?.guild?.members ?? {}, "me") &&
+      "me" in (channel?.guild?.members ?? {}) &&
       (!botMember?.permissions?.has || !botMember.permissions.has(permission))
     )
       throw Object.assign(new Error(`Bot lacks ${permission} permission.`), {

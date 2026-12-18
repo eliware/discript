@@ -40,6 +40,10 @@ export default function createRolesHandler({ command, options, api }) {
   const role = roles.get(
     required(options, "role", `roles ${command[1]} requires --role <id>.`, "ROLE_REQUIRED"),
   );
+  if (command[1] === "get") {
+    const { id, name, position, managed } = role;
+    return { handled: true, value: { id, name, position, managed } };
+  }
   if (command[1] === "delete") return { handled: true, value: role.delete() };
   return {
     handled: true,

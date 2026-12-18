@@ -12,6 +12,26 @@ function runtime() {
   };
 }
 describe("cli/script", () => {
+  test("returns timer and event handler failures to the caller", async () => {
+    const timerRuntime = runtime();
+    await expect(
+      executeInput(
+        { kind: "source", source: 'after(1) { throw "failure" }' },
+        {},
+        { runtime: timerRuntime },
+      ),
+    ).rejects.toMatchObject({ code: "SCRIPT_THROW" });
+    const eventRuntime = runtime();
+    const result = executeInput(
+      { kind: "source", source: 'on("test") { throw "failure" }' },
+      {},
+      { runtime: eventRuntime },
+    );
+    await new Promise((resolve) => setImmediate(resolve));
+    eventRuntime.client.emit("test");
+    await expect(result).rejects.toMatchObject({ code: "SCRIPT_THROW" });
+    expect(eventRuntime.client.listenerCount("test")).toBe(0);
+  });
   test("module loads", async () => {
     await expect(import("../../src/cli/script.mjs")).resolves.toBeDefined();
   });

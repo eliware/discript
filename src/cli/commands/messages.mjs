@@ -25,6 +25,19 @@ export default function createMessagesHandler({ command, options, api }) {
     };
   if (op === "list")
     return { handled: true, value: api.messages.list(c, { limit: options.limit }) };
+  if (op === "bulk-delete")
+    return {
+      handled: true,
+      value: api.messages.bulkDelete(
+        c,
+        required(
+          options,
+          "messages",
+          "messages bulk-delete requires --messages <id,id,...>.",
+          "MESSAGES_REQUIRED",
+        ),
+      ),
+    };
   const m = required(
     options,
     "message",
@@ -47,19 +60,6 @@ export default function createMessagesHandler({ command, options, api }) {
       ),
     };
   if (op === "delete") return { handled: true, value: api.messages.delete(c, m) };
-  if (op === "bulk-delete")
-    return {
-      handled: true,
-      value: api.messages.bulkDelete(
-        c,
-        required(
-          options,
-          "messages",
-          "messages bulk-delete requires --messages <id,id,...>.",
-          "MESSAGES_REQUIRED",
-        ),
-      ),
-    };
   if (op === "react")
     return {
       handled: true,
