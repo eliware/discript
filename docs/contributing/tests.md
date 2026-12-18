@@ -13,3 +13,8 @@ npm run docs:check
 ```
 
 Tests must not read the developer's home environment or require a real token. Live Discord work must be opt-in, use `TEST_GUILD`, and be isolated from the default suite. See the [test guild guide](../developers/test-guild.md).
+
+Run `npm run test:live` only after you configure the private test guild.
+Run `npm run test:live:mutations` only when you intend to allow the live mutation tests.
+The live runner enables live tests for each command.
+Set `DISCRIPT_LIVE_MUTATIONS` to `0` before running read-only live tests.

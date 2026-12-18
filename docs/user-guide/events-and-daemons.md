@@ -12,3 +12,5 @@ discript daemon stop
 ```
 
 The broker endpoint is derived from a hash of the token and contains no token material. A second `daemon start` for the same token fails with `BROKER_ALREADY_RUNNING`. The existing broker continues to run. Broker requests have a finite timeout, and all broker shutdown paths close the Discord client and remove the endpoint.
+
+If the broker returns an invalid response, the client reports `BROKER_INVALID_RESPONSE`.

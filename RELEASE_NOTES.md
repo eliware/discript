@@ -1,14 +1,15 @@
 # Release Notes
 
-## 20.1.0 — 2026-12-16
+## 20.1.0 — 2026-12-18
 
 ### Fixed
 
 - Keep role reads from updating roles.
 - Accept bulk message deletion without a separate message ID.
-- Return handler and broker response errors to callers.
+- Return event and timer failures to callers.
+- Report invalid broker responses without crashing the client.
 - Check inherited Discord permission state.
-- Resolve dry-run targets when callers request validation through HTTP.
+- Resolve dry-run targets when callers combine `--validate` and `--rest`.
 - Calculate token locations without rescanning the source.
 
 ### Changed

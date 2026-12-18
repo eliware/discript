@@ -15,4 +15,7 @@
 
 Options apply to direct commands. Script code can pass `{dryRun: true}` or `{force: true}` to API methods, allowing approval to be part of the script itself.
 
+When you use `--dry-run --validate --rest`, Discript uses the Gateway runtime to resolve targets and check permissions.
+The Gateway is Discord's continuous connection. The preview makes no changes.
+
 The daemon start command starts one Gateway broker for the token. The --broker option routes commands and scripts to that broker. The daemon status and daemon stop commands inspect or stop the broker. A second broker returns BROKER_ALREADY_RUNNING without removing the active endpoint.
