@@ -1,5 +1,12 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-16
+
+### Changed
+
+- Update the Eliware runtime and validation dependencies to 20.1.0.
+- Update the MCP SDK to 1.32.3.
+
 ## 19.0.0 — 2026-12-16
 
 ### Added

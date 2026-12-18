@@ -1,4 +1,4 @@
-version: "19.0"
+version: "20.1"
 description: Repository guidance for Discript.
 directives:
   - id: E-4100.0

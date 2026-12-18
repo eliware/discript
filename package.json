@@ -1,6 +1,6 @@
 {
   "name": "@eliware/discript",
-  "version": "19.0.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "Scripting language and CLI for controlled Discord automation with structured results and explicit side-effect controls.",
   "keywords": [
@@ -56,15 +56,15 @@
   "dependencies": {
     "@discordjs/rest": "^2.6.3",
     "@discordjs/voice": "^0.19.2",
-    "@eliware/common": "^19.0.0",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@eliware/common": "^20.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "discord.js": "^14.28.1",
     "dotenv": "^18.0.10",
     "fastify": "^5.12.10",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eliware/test": "^19.0.0"
+    "@eliware/test": "^20.1.0"
   },
   "jest": {
     "coverageThreshold": {
@@ -119,5 +119,11 @@
       "application",
       "cli"
     ]
+  },
+  "overrides": {
+    "@eliware/test": {
+      "glob": "14.0.9",
+      "minimatch": "^11.0.13"
+    }
   }
 }
