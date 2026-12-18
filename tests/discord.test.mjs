@@ -5,6 +5,13 @@ import { describe, expect, test, jest } from "@jest/globals";
 import createDiscordApi from "../src/discord.mjs";
 
 describe("Discord capability layer", () => {
+  test("exposes the supplied REST adapter", async () => {
+    const request = jest.fn(async () => ({ id: "1" }));
+    const api = createDiscordApi({}, { rest: { request } });
+    await expect(api.rest.guilds.get("1").info()).resolves.toEqual({ id: "1" });
+    expect(request).toHaveBeenCalledWith("/guilds/1");
+  });
+
   test("requires approval for message sends", async () => {
     const api = createDiscordApi({
       channels: { cache: new Map([["1", { id: "1", name: "general", type: 0 }]]) },

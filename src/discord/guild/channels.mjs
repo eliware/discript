@@ -33,7 +33,6 @@ export default function createGuildChannelsApi({
       normalizeChannel,
       requirePermission,
       requireApproval,
-      channelUpdateOptions,
       dryRun,
       createListMethodsGroup1Part1,
       mapCache,
@@ -73,14 +72,4 @@ function channelCreateOptions(parent, options) {
   if (parent !== undefined) result.parent = parent || null;
   if (options.position !== undefined) result.position = Number(options.position);
   return result;
-}
-
-function channelUpdateOptions(settings, parent) {
-  const changes = {};
-  if (settings.name) changes.name = String(settings.name);
-  if (settings.topic !== undefined)
-    changes.topic = settings.topic === null ? null : String(settings.topic);
-  if (parent !== undefined || settings.uncategorized === true) changes.parent = parent || null;
-  if (settings.position !== undefined) changes.position = Number(settings.position);
-  return changes;
 }

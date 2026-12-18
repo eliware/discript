@@ -1,10 +1,10 @@
+import createChannelUpdate from "./update.mjs";
 import createPermissionOverwrites from "./permission-overwrites.mjs";
 export default function createGetGroup3Part2({
   guild,
   normalizeChannel,
   requirePermission,
   requireApproval,
-  channelUpdateOptions,
   dryRun,
   createListMethodsGroup1Part1,
   mapCache,
@@ -27,39 +27,13 @@ export default function createGetGroup3Part2({
         });
       return {
         ...normalizeChannel(channel),
-        update: async (settings = {}, operationOptions = {}) => {
-          if (
-            !settings.name &&
-            settings.topic === undefined &&
-            settings.parent === undefined &&
-            settings.category === undefined &&
-            settings.position === undefined &&
-            settings.uncategorized !== true
-          )
-            throw Object.assign(
-              new Error(
-                "Channel update requires name, topic, parent, category, position, or uncategorized.",
-              ),
-              { code: "CHANNEL_FIELDS_REQUIRED", exitCode: 2 },
-            );
-          requirePermission(guild, "ManageChannels");
-          requireApproval("Updating a channel", operationOptions);
-          const parent =
-            settings.uncategorized === true ? null : (settings.parent ?? settings.category);
-          const changes = channelUpdateOptions(settings, parent);
-          if (dryRun || operationOptions.dryRun === true)
-            return { dryRun: true, channelId: channel.id, ...changes, updated: true };
-          if (!channel.edit)
-            throw Object.assign(new Error("Channel editing is unavailable."), {
-              code: "CHANNELS_UNSUPPORTED",
-              exitCode: 1,
-            });
-          return {
-            ...normalizeChannel(await channel.edit(changes, operationOptions.reason)),
-            ...changes,
-            updated: true,
-          };
-        },
+        update: createChannelUpdate({
+          channel,
+          normalizeChannel,
+          requireApproval,
+          dryRun,
+          checkPermission: () => requirePermission(guild, "ManageChannels"),
+        }),
         webhooks: {
           ...createListMethodsGroup1Part1({
             channel,
