@@ -1,5 +1,5 @@
 import createChannelUpdate from "./update.mjs";
-import createPermissionOverwrites from "./permission-overwrites.mjs";
+import createPermissionOverwrites from "../../../channels/permission-overwrites.mjs";
 export default function createGetGroup3Part2({
   guild,
   normalizeChannel,
