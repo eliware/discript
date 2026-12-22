@@ -35,7 +35,14 @@ export default function createChannelsHandler({ command, options, api }) {
   if (op === "get")
     return {
       handled: true,
-      value: { id: c.id, name: c.name, type: c.type, parentId: c.parentId, position: c.position },
+      value: {
+        id: c.id,
+        name: c.name,
+        type: c.type,
+        parentId: c.parentId,
+        position: c.position,
+        ...(c.topic !== undefined ? { topic: c.topic } : {}),
+      },
     };
   if (op === "delete") return { handled: true, value: c.delete() };
   if (

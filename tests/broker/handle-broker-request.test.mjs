@@ -1,3 +1,4 @@
+import verifyChannelTopic from "../../test-fixtures/channel-topic-broker.mjs";
 import { jest } from "@jest/globals";
 import subject from "../../src/broker/handle-broker-request.mjs";
 import { expect, test } from "@jest/globals";
@@ -44,3 +45,9 @@ test("defaults status readiness when the client has no readiness method", async 
   await subject('{"method":"status"}', { write }, { client: {} });
   expect(JSON.parse(write.mock.calls[0][0])).toEqual({ ok: true, ready: true });
 });
+
+test(
+  "reads channel topics through the local broker without flags or a token",
+  verifyChannelTopic,
+  20000,
+);

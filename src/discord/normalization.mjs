@@ -7,6 +7,7 @@ export default function createNormalization() {
     id: channel.id,
     name: channel.name,
     type: channel.type,
+    ...(channel.topic !== undefined ? { topic: channel.topic ?? null } : {}),
     ...(channel.parentId !== undefined ? { parentId: channel.parentId ?? null } : {}),
     ...(channel.position !== undefined ? { position: channel.position ?? null } : {}),
   });

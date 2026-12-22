@@ -1,3 +1,4 @@
+import registerHealthRoutes from "./health.mjs";
 import { readFile } from "node:fs/promises";
 import { isIP } from "node:net";
 import Fastify from "fastify";
@@ -80,11 +81,7 @@ export default async function startMcpServer({
           scopes_supported: mcp.oauthRequiredScopes ?? [],
         }));
       }
-      app.get("/healthz", async () => ({
-        ok: true,
-        service: "discript-mcp",
-        ready: context.runtime?.client?.isReady?.() ?? true,
-      }));
+      registerHealthRoutes(app, context);
       app.post(settings.endpoint, async (request, reply) => {
         const auth = await authenticate(request.headers.authorization, mcp);
         if (!auth.ok) return reply.code(401).send({ error: "Unauthorized." });

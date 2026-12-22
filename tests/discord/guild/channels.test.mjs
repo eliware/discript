@@ -66,6 +66,7 @@ describe("channel organization and types", () => {
         id: "10",
         name: "general",
         type: 0,
+        topic: null,
       },
     ]);
     await expect(

@@ -50,3 +50,20 @@ Starting a second daemon for the same explicit socket path is rejected with `BRO
 Broker and MCP execution responses use the same request envelope. Complete executions contain `ok: true`, `requestId`, `exitCode: 0`, `value`, `warnings`, and `diagnostics`. Failures keep the request ID and include a sanitized `code`, `error`, and exit code. This lets agents correlate local and remote execution without transport-specific parsing.
 
 Transient startup contention is retried with bounded exponential backoff. Session-limit errors use Discord’s `reset_after` value when available. Authentication failures, invalid intents, and disallowed intents are reported immediately and receive no automatic retry.
+
+## Read a channel topic through the daemon
+
+Start the daemon with a protected socket. In the directory where you run Discript, create a .env file with these values. Replace the example socket path with the daemon socket path.
+
+```dotenv
+DISCRIPT_CONNECTION_MODE=daemon
+DISCRIPT_SOCKET_PATH=/run/example/discript.sock
+```
+
+Replace CHANNEL_ID with a text channel ID. Run the command from the directory that contains .env.
+
+```sh
+printf '%s\n' 'channel = discord.channels.get("CHANNEL_ID")' 'print({topic: channel.topic})' | discript
+```
+
+The client needs no Discord token or connection flags. If .env does not define a value, Discript checks `~/.discript.env` after the process environment. A text channel without a topic returns null. A missing channel or socket reports an error.

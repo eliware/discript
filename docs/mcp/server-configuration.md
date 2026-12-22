@@ -24,7 +24,15 @@ For OAuth2, set `DISCRIPT_MCP_AUTH_MODE=oauth2` and give issuer, resource, intro
 
 HTTPS transport is tested with real TLS key and certificate files in the integration suite. Certificate verification remains a client-side trust decision. Production clients must check the certificate chain with verification enabled.
 
-The listener also exposes a read-only GET /healthz endpoint. It reports the server name and runtime readiness. The endpoint does not require MCP tool authentication. Limit network access when you expose the endpoint outside localhost.
+The listener exposes three read-only endpoints. Host and request source controls apply to all three. The endpoints do not require MCP tool authentication.
+
+| Endpoint       | Status     | Response                                                    |
+| -------------- | ---------- | ----------------------------------------------------------- |
+| `GET /health`  | 200        | The listener is active.                                     |
+| `GET /ready`   | 200 or 503 | The response reports Discord client readiness.              |
+| `GET /healthz` | 200        | The response includes the server name and client readiness. |
+
+If the runtime has no Discord client, the listener reports readiness as true. Limit network access when you expose the listener outside localhost.
 
 An authenticated request can include OAuth scopes. The run_discript tool maps inventory and previews to discord:read, approved non-destructive mutations to discord:write, and force-approved destructive operations to discord:admin. Configure the resource server baseline scopes accordingly. Static bearer authentication also supports deployments without scope claims.
 

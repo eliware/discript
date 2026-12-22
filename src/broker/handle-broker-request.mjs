@@ -22,7 +22,7 @@ export default async function handleBrokerRequest(line, socket, runtime, close) 
       const value = await executeInput(
         { kind: "source", source: request.source, origin: "broker" },
         request.options ?? {},
-        { runtime },
+        { runtime, stdout: () => {} },
       );
       reply(socket, executionSuccess(value, { requestId }));
     } else

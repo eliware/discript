@@ -2,6 +2,11 @@
 
 ## 24.0.0 — 2026-12-22
 
+### Added
+
+- Add MCP health and readiness endpoints.
+- Include channel topics in broker and CLI channel reads.
+
 ### Changed
 
 - Update the shared Eliware packages to version 24.0.0.
